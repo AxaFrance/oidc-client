@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,25 @@ describe('published React declarations', () => {
     expect(Object.keys(esm)).toEqual(expect.arrayContaining(names));
     expect(Object.keys(commonjs)).toEqual(expect.arrayContaining(names));
   });
+
+  it.each(['@axa-fr/oidc-client', '@axa-fr/react-oidc'])(
+    'exposes the same named exports to Node ESM and CommonJS consumers of %s',
+    packageName => {
+      const result = spawnSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '--eval',
+          `console.log(JSON.stringify(Object.keys(await import('${packageName}'))));`,
+        ],
+        { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' },
+      );
+      expect(result.stderr).toBe('');
+      const commonjs = createRequire(import.meta.url)(packageName);
+      expect(JSON.parse(result.stdout)).toEqual(expect.arrayContaining(Object.keys(commonjs)));
+    },
+    30_000,
+  );
 
   it.each([ModuleResolutionKind.Bundler, ModuleResolutionKind.NodeNext])(
     'type-checks pre-resource consumers with module resolution %s',
