@@ -9,7 +9,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
+      "module": "./dist/index.js",
+      "import": "./index.node.mjs",
       "default": "./dist/index.umd.cjs"
     },
     "./package.json": "./package.json"
@@ -21,6 +22,7 @@
   },
   "files": [
     "dist",
+    "index.node.mjs",
     "bin",
     "src",
     "README.md",
