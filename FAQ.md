@@ -35,6 +35,7 @@ not guarantees that every reported problem is resolved.
 - [What should I include in a bug report?](#what-should-i-include-in-a-bug-report)
 - [Why does CI fail to locate pnpm during Node setup?](#why-does-ci-fail-to-locate-pnpm-during-node-setup)
 - [How are dependency vulnerabilities checked?](#how-are-dependency-vulnerabilities-checked)
+- [How do I check the GitHub Pages demos?](#how-do-i-check-the-github-pages-demos)
 - [Why can an Azure demo deployment fail after a successful build?](#why-can-an-azure-demo-deployment-fail-after-a-successful-build)
 
 ## How do I test RFC 8707 locally with OpenIddict?
@@ -109,6 +110,28 @@ NuGet checks package versions. Check the installed .NET 10 runtime separately
 with `dotnet --list-runtimes` as described in the
 [fixture guide](./examples/openiddict-server/README.md).
 A clean report covers only advisories known to the queried registry at that time.
+
+## How do I check the GitHub Pages demos?
+
+Select **GitHub Actions** as the source in **Settings → Pages**. Check the
+[workflow](./.github/workflows/pages.yml) for the latest `main` deployment.
+The build targets the default project URL under `/oidc-client/`. A custom domain
+serving the project at `/` would require changing the Vite base paths.
+
+After `pnpm install --frozen-lockfile` and `pnpm build`, run `pnpm build:pages`
+and `pnpm test:pages`. The tests use Python 3's static server and Playwright
+Chromium (`pnpm exec playwright install chromium`). They check both worker
+scopes, direct navigation and callback URLs with a simulated Duende provider.
+When adding a route, include it in [the static build](./examples/pages/build.ts)
+so reloading that URL serves the correct demo.
+
+If the page loads but login fails, check whether the provider allows
+`https://axafrance.github.io` for CORS and accepts the exact redirect and
+post-logout URLs, including trailing slashes. The [React](./examples/react-oidc-demo/README.md#github-pages)
+and [vanilla](./examples/oidc-client-demo/README.md#github-pages) guides list the
+paths. Deployment does not register clients with external providers. Use
+[local OpenIddict](./examples/openiddict-server/README.md) to test the complete
+flow with the fixture APIs.
 
 ## Why can an Azure demo deployment fail after a successful build?
 

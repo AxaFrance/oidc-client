@@ -223,9 +223,23 @@ limitations and the credential-masked [browser evidence](./examples/e2e/screensh
 The local-demo Actions workflow checks the built packages' public types, both
 demo production builds, .NET tests and Chromium end-to-end scenarios.
 
-Try the hosted [React demo](https://black-rock-0dc6b0d03.1.azurestaticapps.net/) or
-[vanilla JavaScript demo](https://icy-glacier-004ab4303.2.azurestaticapps.net/).
-These are learning environments, not production security templates.
+### GitHub Pages
+
+The [Pages workflow](./.github/workflows/pages.yml) builds and tests both Vite
+demos on pull requests to `main`. Pushes to `main` publish them together at
+[the project site](https://axafrance.github.io/oidc-client/) with separate
+[React](https://axafrance.github.io/oidc-client/react/) and
+[vanilla JavaScript](https://axafrance.github.io/oidc-client/vanilla/) paths.
+For the first deployment, select **GitHub Actions** in **Settings → Pages →
+Build and deployment → Source**. You can also run the workflow manually on `main`.
+
+Pages serves static files. Sign-in depends on Duende accepting the new origin
+and exact callback URLs. See the [Pages FAQ](./FAQ.md#how-do-i-check-the-github-pages-demos)
+for local verification and provider requirements. The existing Azure
+[React](https://black-rock-0dc6b0d03.1.azurestaticapps.net/) and
+[vanilla](https://icy-glacier-004ab4303.2.azurestaticapps.net/) deployments are independent.
+
+### Local setup
 
 To run locally, use a Node.js version supported by the root
 [`package.json`](./package.json) and its pinned pnpm version. From the repository

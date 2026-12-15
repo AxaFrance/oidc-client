@@ -2,6 +2,10 @@ import { useOidc } from '@axa-fr/react-oidc';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { basePath } from '../../shared/demoUrls';
+
+const profilePath = basePath + 'profile';
+
 export const Home = () => {
   const { login, logout, renewTokens, isAuthenticated } = useOidc();
   const navigate = useNavigate();
@@ -21,14 +25,14 @@ export const Home = () => {
           </p>
           {!isAuthenticated && (
             <p>
-              <button type="button" className="btn btn-primary" onClick={() => login('/profile')}>
+              <button type="button" className="btn btn-primary" onClick={() => login(profilePath)}>
                 Login
               </button>
             </p>
           )}
           {isAuthenticated && (
             <p>
-              <button type="button" className="btn btn-primary" onClick={() => logout('/profile')}>
+              <button type="button" className="btn btn-primary" onClick={() => logout(profilePath)}>
                 logout /profile
               </button>
             </p>

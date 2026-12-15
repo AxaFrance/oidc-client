@@ -656,6 +656,7 @@ This requires an active worker. See the protocol reference for payloads, timeout
 ## Examples and further reading
 
 - [Vanilla JavaScript demo](../../examples/oidc-client-demo/README.md) — complete application and local development instructions.
+- [Vanilla JavaScript on GitHub Pages](../../examples/oidc-client-demo/README.md#github-pages) — path-based callbacks and worker scope.
 - [React guide](../react-oidc/README.md) and [React demo](../../examples/react-oidc-demo/README.md).
 - [FAQ and deployment guidance](../../FAQ.md).
 - [Service-worker source and protocol](../oidc-client-service-worker/PROTOCOL.md).

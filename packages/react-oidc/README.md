@@ -475,6 +475,7 @@ When no client has been initialized for a name, `useOidc`, `useOidcUser`, `useOi
 ## Examples and further reading
 
 - [React demo](../../examples/react-oidc-demo/README.md) — routes, hooks, worker options, and named configurations.
+- [React on GitHub Pages](../../examples/react-oidc-demo/README.md#github-pages) — router base, worker scope and callback paths.
 - [Next.js demo](../../examples/nextjs-demo/README.md) — Pages Router integration.
 - [Core client guide and API](../oidc-client/README.md).
 - [Service-worker protocol](../oidc-client-service-worker/PROTOCOL.md).

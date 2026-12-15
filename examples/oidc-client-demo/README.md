@@ -29,6 +29,19 @@ The original package start script does not fix a port in
 [`vite.config.js`](vite.config.js); if that port is busy, Vite may choose another.
 The origin you use must match the identity provider's client registration.
 
+## GitHub Pages
+
+The [Pages build](../../README.md#github-pages) serves the
+[vanilla demo](https://axafrance.github.io/oidc-client/vanilla/) and its worker
+under `/oidc-client/vanilla/`. It uses path-based callbacks at
+`/oidc-client/vanilla/authentication/callback/` and
+`/oidc-client/vanilla/authentication/silent-callback/`. Register the full URLs
+with their trailing slashes and allow the Pages origin at the provider.
+After login the demo returns to `/oidc-client/vanilla/`.
+
+The Pages build omits the Game Hack Challenge. Use local OpenIddict for the
+resource APIs.
+
 ## Configuration and callbacks
 
 Development uses the local OpenIddict authority; production builds and
@@ -43,15 +56,15 @@ After local sign-in, the RFC 8707 playground calls two audience-isolated APIs,
 renews/clears Orders without replacing Inventory, and demonstrates explicit
 wrong-destination and provider errors. Compare Bearer/DPoP and worker/browser
 storage with `?dpop=true&worker=on` or `?dpop=true&worker=off`. Local callbacks use
-`/authentication/callback` and `/authentication/silent-callback`; online legacy
-hash callbacks remain unchanged. The fixture's DPoP adapter is demo-only, not
+`/authentication/callback` and `/authentication/silent-callback`. Online builds
+at the domain root retain legacy hash callbacks. The fixture's DPoP adapter is demo-only, not
 native OpenIddict support.
 Changing `dpop` resets this tab's demo OIDC sessions, resource tokens and proof
 keys and releases the demo worker before obtaining a fresh grant. The Alice
 provider cookie is retained. Close other tabs of this demo before changing modes.
 
 Callback URLs are built from `window.location.origin`. The local fixture
-registers these path-based URLs; online mode retains the legacy hash suffixes:
+registers these path-based URLs. The online column applies to builds at the domain root.
 
 | Purpose         | Local OpenIddict URL                                         | Online suffix                        |
 | --------------- | ------------------------------------------------------------ | ------------------------------------ |
@@ -90,7 +103,7 @@ before changing its trust rules.
 
 1. Open the home page and select **Login**. The client redirects to the provider.
 2. Complete the provider's sign-in flow. The callback calls
-   `loginCallbackAsync()`, returns to `/`, and displays the client token object.
+   `loginCallbackAsync()`, returns to the demo home page, and displays the client token object.
    In service worker mode, protected token values are represented by placeholders,
    not the underlying access or refresh tokens.
 3. Reload the page to exercise `tryKeepExistingSessionAsync()`.

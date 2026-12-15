@@ -1,5 +1,6 @@
 import { TokenAutomaticRenewMode, TokenRenewMode } from '@axa-fr/react-oidc';
 
+import { demoCallbacks, demoUrl, demoWorker } from '../../shared/demoUrls';
 import { getDemoEnvironment, withDemoProvider } from '../../shared/provider';
 
 export const demoEnvironment = getDemoEnvironment({
@@ -12,15 +13,14 @@ export const demoEnvironment = getDemoEnvironment({
 export const configurationIdentityServer = withDemoProvider(
   {
     client_id: 'interactive.public.short',
-    redirect_uri: window.location.origin + '/authentication/callback',
-    silent_redirect_uri: window.location.origin + '/authentication/silent-callback',
+    ...demoCallbacks(),
     scope: 'openid profile email api offline_access',
     authority: 'https://demo.duendesoftware.com',
     par: 'auto' as const,
     refresh_time_before_tokens_expiration_in_second: 40,
     token_renew_mode: TokenRenewMode.access_token_invalid,
     token_automatic_renew_mode: TokenAutomaticRenewMode.AutomaticBeforeTokenExpiration,
-    service_worker_relative_url: '/OidcServiceWorker.js',
+    ...demoWorker,
     service_worker_only: false,
   },
   demoEnvironment,
@@ -29,16 +29,14 @@ export const configurationIdentityServer = withDemoProvider(
 export const configurationIdentityServerWithHash = withDemoProvider(
   {
     client_id: 'interactive.public.short',
-    redirect_uri: window.location.origin + '/multi-auth/authentification#authentication-callback',
-    silent_redirect_uri:
-      window.location.origin + '/multi-auth/authentification#authentication-silent-callback',
-    silent_login_uri:
-      window.location.origin + '/multi-auth/authentification#authentication-silent-login',
+    redirect_uri: demoUrl('multi-auth/authentification') + '#authentication-callback',
+    silent_redirect_uri: demoUrl('multi-auth/authentification') + '#authentication-silent-callback',
+    silent_login_uri: demoUrl('multi-auth/authentification') + '#authentication-silent-login',
     scope: 'openid profile email api offline_access',
     authority: 'https://demo.duendesoftware.com',
     par: 'auto' as const,
     refresh_time_before_tokens_expiration_in_second: 10,
-    service_worker_relative_url: '/OidcServiceWorker.js',
+    ...demoWorker,
     service_worker_only: false,
   },
   demoEnvironment,
@@ -47,8 +45,7 @@ export const configurationIdentityServerWithHash = withDemoProvider(
 export const configurationIdentityServerWithoutDiscovery = withDemoProvider(
   {
     client_id: 'interactive.public.short',
-    redirect_uri: window.location.origin + '/authentication/callback',
-    silent_redirect_uri: window.location.origin + '/authentication/silent-callback',
+    ...demoCallbacks(),
     scope: 'openid profile email api offline_access',
     authority: 'https://demo.duendesoftware.com',
     par: 'auto' as const,
@@ -63,7 +60,7 @@ export const configurationIdentityServerWithoutDiscovery = withDemoProvider(
       issuer: 'https://demo.duendesoftware.com',
     },
     refresh_time_before_tokens_expiration_in_second: 10,
-    service_worker_relative_url: '/OidcServiceWorker.js',
+    ...demoWorker,
     service_worker_only: false,
   },
   demoEnvironment,
@@ -71,15 +68,13 @@ export const configurationIdentityServerWithoutDiscovery = withDemoProvider(
 
 export const configurationGoogle = {
   client_id: '908893276222-f2drloh56ll0g99md38lv2k810d0nk0p.apps.googleusercontent.com',
-  redirect_uri: `${window.location.origin}/multi-auth/callback-google`,
-  silent_redirect_uri: window.location.origin + '/multi-auth/silent-callback-google',
+  redirect_uri: demoUrl('multi-auth/callback-google'),
+  silent_redirect_uri: demoUrl('multi-auth/silent-callback-google'),
+  silent_login_uri: demoUrl('multi-auth/silent-google-login'),
   scope: 'openid profile email',
   authority: 'https://accounts.google.com/',
   par: 'auto' as const,
-  service_worker_relative_url: '/OidcServiceWorker.js',
+  ...demoWorker,
   service_worker_only: false,
-  token_request_extras: {
-    client_secret: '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',
-  },
   monitor_session: false,
 };
