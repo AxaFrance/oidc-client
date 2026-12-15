@@ -286,8 +286,11 @@ for the runtime and package requirements.
 GitHub Actions installs Node.js before pnpm. The Node setup steps disable
 automatic package-manager caching (`package-manager-cache: false`) so they do
 not try to invoke pnpm before it is installed. Workflow actions are pinned to
-commit hashes, with release versions in comments; Dependabot checks npm, NuGet,
-and GitHub Actions updates.
+commit hashes, with release versions in comments.
+
+[Dependabot](./.github/dependabot.yml) groups eligible security fixes separately
+for the pnpm workspace, NuGet and GitHub Actions. Scheduled version PRs are
+disabled. See the [dependency FAQ](./FAQ.md#how-are-dependency-vulnerabilities-checked).
 
 Before submitting or updating any pull request, all of these checks must pass,
 including for documentation-only changes. Run them sequentially so the tests

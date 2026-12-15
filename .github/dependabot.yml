@@ -1,20 +1,31 @@
 version: 2
+
+# Dependabot requires a schedule. A zero limit disables routine version PRs
+# while still allowing security fixes to be grouped by ecosystem.
 updates:
-  # Enable version updates for npm
   - package-ecosystem: 'npm'
-    # Look for `package.json` and `lock` files in the `root` directory
     directory: '/'
-    # Check the npm registry for updates every day (weekdays)
     schedule:
-      interval: 'monthly'
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    groups:
+      javascript-security:
+        applies-to: 'security-updates'
+        patterns: ['*']
     commit-message:
       prefix: 'build(npm): '
+
   - package-ecosystem: 'nuget'
     directories:
       - '/examples/openiddict-server'
       - '/examples/openiddict-server.tests'
     schedule:
-      interval: 'monthly'
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    groups:
+      nuget-security:
+        applies-to: 'security-updates'
+        patterns: ['*']
     ignore:
       - dependency-name: 'Microsoft.EntityFrameworkCore.*'
         update-types: ['version-update:semver-major']
@@ -22,9 +33,15 @@ updates:
         update-types: ['version-update:semver-major']
     commit-message:
       prefix: 'build(nuget): '
+
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'monthly'
+      interval: 'weekly'
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: 'security-updates'
+        patterns: ['*']
     commit-message:
       prefix: 'build(actions): '
