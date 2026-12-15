@@ -186,8 +186,9 @@ See the [FAQ](./FAQ.md) for deployment and security considerations.
 ## Run the demos
 
 Local development now defaults to the [OpenIddict .NET fixture](./examples/openiddict-server/README.md).
-After installing the .NET 10 SDK and running `pnpm install --frozen-lockfile` and
-`pnpm build`, run `pnpm demo:server`, `pnpm demo:react`, and `pnpm demo:native`
+Install the .NET 10 SDK with runtime 10.0.16 or a later 10.0 patch.
+Run `pnpm install --frozen-lockfile` and `pnpm build` from the repository root.
+Then run `pnpm demo:server`, `pnpm demo:react`, and `pnpm demo:native`
 in separate terminals. Use React at `http://localhost:5173/resources` and native
 at `http://localhost:5174/` to test two isolated RFC 8707 API audiences.
 Append `?dpop=true&worker=on` or `?dpop=true&worker=off` to compare DPoP modes.
@@ -268,20 +269,19 @@ Read the [contribution guide](./CONTRIBUTING.md) and
 bindings, service worker, and demo applications.
 
 Dependency updates must include the affected workspace manifests and
-`pnpm-lock.yaml`. Use the pinned pnpm 12.21.0 version; CI reads it from the root
-`packageManager` field. Keep Vitest and `@vitest/coverage-v8` on matching versions.
-The publishing workflow pins npm 12.2.2 for trusted publishing.
-Vitest 5.1 supports MSW 3. Dependency updates respect pnpm's release-age policy;
-MSW 3.0.6 is deferred while it is inside that window.
+`pnpm-lock.yaml`. CI reads the pinned pnpm version (12.29.0) from the root
+`packageManager` field. If Corepack cannot find `pnpm.cjs`, see the
+[setup FAQ](./FAQ.md#why-does-ci-fail-to-locate-pnpm-during-node-setup).
+Keep Vitest and `@vitest/coverage-v8` on matching versions and respect pnpm's
+release-age policy. The publishing workflow pins npm 12.2.3 for trusted publishing.
 
 Run `pnpm audit --audit-level low` to check all workspace dependencies, including
 development and optional dependencies. CI runs the same audit without ignored
-advisories. The targeted `minimatch` override in `pnpm-workspace.yaml` addresses
-GHSA-g3hv-75wg-m249 until typescript-eslint updates its dependency range. A clean
-audit covers known published advisories, not every possible security flaw.
+advisories. A clean audit covers only the advisories known to the registry.
 The .NET fixture audits direct and transitive NuGet dependencies during restore,
 with audit warnings treated as errors. Its Microsoft dependencies stay on the
-latest .NET 10 patch line; upgrading Entity Framework Core 11 requires .NET 11.
+latest .NET 10 patch line. See the [fixture guide](./examples/openiddict-server/README.md)
+for the runtime and package requirements.
 
 GitHub Actions installs Node.js before pnpm. The Node setup steps disable
 automatic package-manager caching (`package-manager-cache: false`) so they do
