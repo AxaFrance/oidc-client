@@ -1,7 +1,15 @@
 # Changelog
 
+## v7.31.0
+
+- [78fdcca1](https://github.com/AxaFrance/oidc-client/commit/78fdcca1d8bda2accc616d1bd457e6976df163fc) - [skip ci] Update to version 7.31.0 in package.json, 2026-12-15 by *github-actions[bot]*
+- [298bc626](https://github.com/AxaFrance/oidc-client/commit/298bc626b3ae6c7b4ec439b378b97672f26712f9) - feat(service-worker): allow apps to ignore an unused UserInfo endpoint (#1765) (release), 2026-12-15 by *Guillaume Chervet*
+- [7656c193](https://github.com/AxaFrance/oidc-client/commit/7656c19383f7d7ee06b60f031314384db70ddd69) - chore(deps): group Dependabot security updates by ecosystem (#1764), 2026-12-15 by *Guillaume Chervet*
+
+
 ## v7.30.6
 
+- [5f9b4f98](https://github.com/AxaFrance/oidc-client/commit/5f9b4f980114bd449dddeb2e835a49fef7a73ea0) - [skip ci] Generate changelog to version 7.30.6, 2026-12-15 by *github-actions[bot]*
 - [b1104bba](https://github.com/AxaFrance/oidc-client/commit/b1104bba0f71e91e827aafbd9211dc50f3bcbaf8) - [skip ci] Update to version 7.30.6 in package.json, 2026-12-15 by *github-actions[bot]*
 - [5e370fb2](https://github.com/AxaFrance/oidc-client/commit/5e370fb27996b2bd689281e45f7dbc2eaa4713af) - chore(deps): update workspace and demo dependencies to resolve five advisories (#1761) (release), 2026-12-15 by *Guillaume Chervet*
 
@@ -348,11 +356,5 @@
 ## v7.25.11
 
 - [e5e958a3](https://github.com/AxaFrance/oidc-client/commit/e5e958a34f39ab349b34e094bc17f5df3b49b8f9) - fix(oidc-service-worker): missing body (#1556) (release), 2025-04-29 by *Guillaume Chervet*
-
-
-## v7.25.10
-
-- [dbb52dad](https://github.com/AxaFrance/oidc-client/commit/dbb52dad456d2429d21fd5a645ff27d6b21e056a) - fix(serviceworker): ios (#1554) (release), 2025-04-24 by *Guillaume Chervet*
-- [f2f447e3](https://github.com/AxaFrance/oidc-client/commit/f2f447e34805822387281126b93ec39153fb5672) - refactor(all): updates libraries, 2025-04-14 by *Guillaume Chervet*
 
 
