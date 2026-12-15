@@ -475,6 +475,7 @@ When no client has been initialized for a name, `useOidc`, `useOidcUser`, `useOi
 The demos use the repository's pnpm workspace. Follow their READMEs for setup rather than installing each package separately.
 
 For source development, use the root [contributor commands](../../README.md#contribute)
-and the committed lockfile with the root-pinned pnpm version. Keep Vitest and
-coverage versions aligned; Vitest 5.1 supports the workspace's MSW 3 dependency.
+and run `pnpm install --frozen-lockfile` at the repository root. The workspace
+[TypeScript setup](../../CONTRIBUTING.md) provides the compiler API for declaration
+generation. Keep Vitest and `@vitest/coverage-v8` aligned when updating MSW.
 Run `pnpm audit --audit-level low` at the root to include development dependencies.
