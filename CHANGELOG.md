@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.30.6
+
+- [b1104bba](https://github.com/AxaFrance/oidc-client/commit/b1104bba0f71e91e827aafbd9211dc50f3bcbaf8) - [skip ci] Update to version 7.30.6 in package.json, 2026-12-15 by *github-actions[bot]*
+- [5e370fb2](https://github.com/AxaFrance/oidc-client/commit/5e370fb27996b2bd689281e45f7dbc2eaa4713af) - chore(deps): update workspace and demo dependencies to resolve five advisories (#1761) (release), 2026-12-15 by *Guillaume Chervet*
+
+
 ## v7.30.5
 
+- [12ef6a24](https://github.com/AxaFrance/oidc-client/commit/12ef6a24a0742818ee5490333416605db9c0272a) - [skip ci] Generate changelog to version 7.30.5, 2026-11-21 by *github-actions[bot]*
 - [d8f6799b](https://github.com/AxaFrance/oidc-client/commit/d8f6799bb20a98240b5cba6567156b75fef27f64) - [skip ci] Update to version 7.30.5 in package.json, 2026-11-21 by *github-actions[bot]*
 - [3e3bb2dd](https://github.com/AxaFrance/oidc-client/commit/3e3bb2ddb81891113e50984e252907632ed2902b) - fix(oidc): align DPoP proofs with authenticated fetch targets (#1753) (release), 2026-11-21 by *Guillaume Chervet*
 
@@ -347,10 +354,5 @@
 
 - [dbb52dad](https://github.com/AxaFrance/oidc-client/commit/dbb52dad456d2429d21fd5a645ff27d6b21e056a) - fix(serviceworker): ios (#1554) (release), 2025-04-24 by *Guillaume Chervet*
 - [f2f447e3](https://github.com/AxaFrance/oidc-client/commit/f2f447e34805822387281126b93ec39153fb5672) - refactor(all): updates libraries, 2025-04-14 by *Guillaume Chervet*
-
-
-## v7.25.9
-
-- [c1ece663](https://github.com/AxaFrance/oidc-client/commit/c1ece663131db50a8c1152b18be0d3d5f6a0025e) - fix(oidc): make bearer fetch works on safari back (release) (#1550), 2025-04-11 by *Guillaume Chervet*
 
 

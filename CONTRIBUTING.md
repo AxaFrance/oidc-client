@@ -3,10 +3,11 @@
 First, ensure you have Node.js 22.22.2+, 24.15.0+, or 26+ and the version of
 [pnpm](https://pnpm.io/) specified in `package.json`.
 
-The workspace uses TypeScript 7 for the `tsc` command through the
-`@typescript/native` npm alias. The `typescript` dependency aliases
-`@typescript/typescript6` to provide the compiler API required by typescript-eslint
-and vite-plugin-dts. This follows the
+The workspace uses the `typescript7` npm alias for the stable TypeScript 7
+`tsc` command. This keeps it separate from the optional `@typescript/native`
+peer that typescript-eslint uses for its experimental TypeScript 7.1 parser.
+The `typescript` dependency aliases `@typescript/typescript6` to provide the
+compiler API used by typescript-eslint and vite-plugin-dts. This follows the
 [TypeScript side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
 
 To get started with the repository:

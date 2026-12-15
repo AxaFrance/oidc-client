@@ -6,12 +6,15 @@ server**: sign-in creates a fictional Alice session without credentials.
 
 ## Start from the repository root
 
-Install the .NET 10 SDK, the Node version required by the root manifest, and pnpm.
-Microsoft packages track the latest .NET 10 patches; Entity Framework Core 11
-requires a framework upgrade and is outside this fixture's target. Both server
-and test projects audit direct and transitive NuGet packages during restore,
-with audit warnings treated as errors.
-Then run:
+Install the .NET 10 SDK and the Node.js and pnpm versions specified in the
+[root manifest](../../package.json). Use `dotnet --list-runtimes` to verify
+that the .NET 10 runtime is at least 10.0.16 for
+[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
+
+The server references `Microsoft.Bcl.Cryptography` 10.0.16 directly because
+`Microsoft.IdentityModel.Tokens` otherwise resolves 10.0.2. This also supplies
+the patched package to the test project. Both projects audit direct and
+transitive packages during restore and treat audit warnings as errors.
 
 ```sh
 pnpm install --frozen-lockfile

@@ -77,23 +77,30 @@ install the pinned pnpm version with `pnpm/action-setup` before installing
 dependencies. This fixes the setup failure; it does not bypass lint, tests, or
 build checks.
 
+Locally, Corepack 0.34.0 can fail with `Cannot find module .../bin/pnpm.cjs`
+when launching pnpm 12.29.0. Corepack 0.37.0 works with this pin. After
+updating Corepack, run `corepack enable` and verify `pnpm --version` from the
+repository root.
+
 ## How are dependency vulnerabilities checked?
 
-Install from the repository root with the pinned pnpm 12.21.0 version and
-`pnpm install --frozen-lockfile`, then run `pnpm audit --audit-level low`.
+Use the pnpm version pinned in [`package.json`](./package.json). From the
+repository root, run `pnpm install --frozen-lockfile` followed by
+`pnpm audit --audit-level low`.
 CI checks production, development, and optional dependencies without advisory
-exceptions. The scoped `minimatch` override fixes GHSA-g3hv-75wg-m249 in the
-typescript-eslint dependency tree; it must remain until the upstream range is
-patched. Build, lint, unit, and browser tests also check upgrade compatibility.
+exceptions. Use `pnpm why cross-spawn` and `pnpm why minimatch` to inspect
+their dependency paths. The current typescript-eslint range accepts patched
+`minimatch` versions without a workspace override.
 
 The OpenIddict fixture enables NuGet auditing for direct and transitive packages
 and treats audit warnings as errors. To inspect its reports, run
 `dotnet list examples/openiddict-server/OpenIddictDemo.csproj package --vulnerable --include-transitive`
 and the equivalent command for
 `examples/openiddict-server.tests/OpenIddictDemo.Tests.csproj`.
-Microsoft packages remain on the .NET 10 patch line to match the fixture target.
-A clean report means no advisories known to the queried registry at that time;
-it cannot guarantee the absence of undiscovered vulnerabilities.
+NuGet checks package versions. Check the installed .NET 10 runtime separately
+with `dotnet --list-runtimes` as described in the
+[fixture guide](./examples/openiddict-server/README.md).
+A clean report covers only advisories known to the queried registry at that time.
 
 ## Why can an Azure demo deployment fail after a successful build?
 
