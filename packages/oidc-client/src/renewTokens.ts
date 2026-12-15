@@ -11,7 +11,13 @@ import {
   OidcErrorCode,
 } from './oidcError.js';
 import { OidcStateError, OidcStateErrorCode } from './oidcStateError.js';
-import { computeTimeLeft, isTokensOidcValid, setTokens, Tokens } from './parseTokens.js';
+import {
+  computeTimeLeft,
+  isTokensOidcValid,
+  setTokens,
+  TokenRenewMode,
+  Tokens,
+} from './parseTokens.js';
 import { performTokenRequestAsync } from './requests';
 import { applyResourceParameters } from './resourceParameters';
 import { _silentLoginAsync } from './silentLogin';
@@ -614,6 +620,15 @@ const synchroniseTokensAsync =
                   error,
                 });
                 return { tokens: null, status: 'SESSION_LOST', error };
+              }
+              // Restore the existing identity only after validating the actual refresh response.
+              if (
+                configuration.token_renew_mode === TokenRenewMode.access_token_invalid &&
+                tokenResponse.data.idToken === undefined &&
+                !tokenResponse.data.idTokenPayload
+              ) {
+                tokenResponse.data.idToken = tokens.idToken;
+                tokenResponse.data.idTokenPayload = tokens.idTokenPayload;
               }
               updateTokens(tokenResponse.data);
               if (tokenResponse.demonstratingProofOfPossessionNonce) {

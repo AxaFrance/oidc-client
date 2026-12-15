@@ -161,7 +161,14 @@ function _hideTokens(
   }
   tokens.accessTokenPayload = accessTokenPayload;
 
-  // When id_token is not rotated we reuse old id_token
+  const tokenRenewMode = currentDatabaseElement.resource
+    ? TokenRenewMode.access_token_invalid
+    : (currentDatabaseElement.oidcConfiguration as OidcConfiguration).token_renew_mode;
+  // Keep the session identity, but do not validate or return a cached ID token as newly issued.
+  const accessTokenOnlyRefresh =
+    !isAuthorizationCode &&
+    tokenRenewMode === TokenRenewMode.access_token_invalid &&
+    !hasNewIdToken;
   const oldTokens = currentDatabaseElement.tokens;
   let id_token: string | null;
   if (oldTokens != null && 'id_token' in oldTokens && !('id_token' in tokens)) {
@@ -179,8 +186,7 @@ function _hideTokens(
       const keyNonce = `${TOKEN.NONCE_TOKEN}_${currentDatabaseElement.configurationName}`;
       _idTokenPayload.nonce = keyNonce;
     }
-    secureTokens.idTokenPayload =
-      currentDatabaseElement.resource && !hasNewIdToken ? null : _idTokenPayload;
+    secureTokens.idTokenPayload = accessTokenOnlyRefresh ? null : _idTokenPayload;
   }
   if (
     currentDatabaseElement.resource &&
@@ -212,9 +218,6 @@ function _hideTokens(
       : tokens.issued_at + expireIn;
 
   let expiresAt: number;
-  const tokenRenewMode = currentDatabaseElement.resource
-    ? TokenRenewMode.access_token_invalid
-    : (currentDatabaseElement.oidcConfiguration as OidcConfiguration).token_renew_mode;
   if (tokenRenewMode === TokenRenewMode.access_token_invalid) {
     expiresAt = accessTokenExpiresAt;
   } else if (tokenRenewMode === TokenRenewMode.id_token_invalid) {
@@ -227,9 +230,7 @@ function _hideTokens(
   tokens.expiresAt = expiresAt;
   const nonce = currentDatabaseElement.nonce ? currentDatabaseElement.nonce.nonce : null;
   const { isValid, reason } = isTokensOidcValid(
-    currentDatabaseElement.resource && !hasNewIdToken
-      ? { ...tokens, idTokenPayload: undefined }
-      : tokens,
+    accessTokenOnlyRefresh ? { ...tokens, idTokenPayload: undefined } : tokens,
     nonce as string,
     currentDatabaseElement.oidcServerConfiguration as OidcServerConfiguration,
   ); // TODO: Type assertion, could be null.

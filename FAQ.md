@@ -15,6 +15,7 @@ not guarantees that every reported problem is resolved.
 - [Why does my API reject the DPoP target URI?](#why-does-my-api-reject-the-dpop-target-uri)
 - [Why does login fail when two tabs sign in together?](#why-does-login-fail-when-two-tabs-sign-in-together)
 - [How are tokens renewed?](#how-are-tokens-renewed)
+- [Why do I see two refresh requests in worker mode?](#why-do-i-see-two-refresh-requests-in-worker-mode)
 - [What do syncTokensAsync events mean?](#what-do-synctokensasync-events-mean)
 - [Why are tokens renewed every few seconds?](#why-are-tokens-renewed-every-few-seconds)
 - [Why does silent sign-in fail in some browsers?](#why-does-silent-sign-in-fail-in-some-browsers)
@@ -206,10 +207,8 @@ JavaScript rather than trying to decode or send the placeholder yourself.
 the access token to application JavaScript; use it only if your integration
 requires that trade-off. It does not expose the refresh token.
 
-Developer tools can show the application request and the worker's outgoing
-request. Inspect which request actually failed: duplicate-looking entries do
-not by themselves prove a bug, but a failed token exchange is not something to
-ignore. See [#1703](https://github.com/AxaFrance/oidc-client/issues/1703).
+If two refresh entries appear in developer tools, see
+[how to check for a retry](#why-do-i-see-two-refresh-requests-in-worker-mode).
 
 ## Why does my API return 401, especially with multiple tabs?
 
@@ -327,6 +326,27 @@ at the provider/server.
 
 Related questions: [#1368](https://github.com/AxaFrance/oidc-client/issues/1368)
 and [#1070](https://github.com/AxaFrance/oidc-client/issues/1070).
+
+## Why do I see two refresh requests in worker mode?
+
+Developer tools can show the page request with a
+`REFRESH_TOKEN_SECURED_BY_OIDC_SERVICE_WORKER_...` placeholder and the
+worker's outgoing request. The worker replaces the placeholder before
+contacting the provider. Check the provider's request count and HTTP statuses
+for the same renewal. Never log or share token values or request bodies.
+
+One cause of a real retry and session loss in older workers is an expired ID
+token when the provider rotates the refresh token without issuing a new ID
+token. The worker could reject the successful response, causing the client
+to retry with the previous refresh token. With `token_renew_mode: 'access_token_invalid'`, the
+updated worker and client keep the previous claims without extending their
+expiry. A new ID token still goes through validation. Deploy the matching
+client and worker together.
+
+If refreshes keep succeeding every few seconds, check the
+[renewal margin](#why-are-tokens-renewed-every-few-seconds). For other failures,
+check the OAuth error code and the worker controlling the page. See
+[#1703](https://github.com/AxaFrance/oidc-client/issues/1703).
 
 ## What do syncTokensAsync events mean?
 

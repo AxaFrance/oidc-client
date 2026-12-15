@@ -430,6 +430,12 @@ resources if overriding the scope.
 
 By default, the client schedules renewal before tokens expire. It uses a refresh token when available, or the configured silent-login flow. Refresh-token issuance and lifetime remain provider decisions.
 
+With `token_renew_mode: 'access_token_invalid'`, if a refresh response omits
+`id_token`, the client retains the previous ID token and claims after checking
+the response. Their original expiration still applies. A newly returned ID
+token still goes through validation. The other renewal modes continue to
+consider ID-token expiry. See the [worker refresh FAQ](../../FAQ.md#why-do-i-see-two-refresh-requests-in-worker-mode).
+
 For renewal only when an API request needs it:
 
 ```typescript

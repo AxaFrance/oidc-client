@@ -31,6 +31,12 @@ The application can use token metadata without receiving the real access or
 refresh token. `showAccessToken: true` explicitly exposes the access token to
 application JavaScript while keeping the refresh token in the worker.
 
+In `access_token_invalid` mode, a refresh response can omit `id_token` even
+after the previous ID token expires. The worker keeps the session identity
+and stores the rotated refresh token. It only returns new ID-token claims
+when the provider supplies a new ID token. See the
+[refresh FAQ](../../FAQ.md#why-do-i-see-two-refresh-requests-in-worker-mode).
+
 > [!IMPORTANT]
 > Token isolation does not prevent XSS or CSRF. Injected code can still make
 > authenticated requests from the application. Use a restrictive Content Security

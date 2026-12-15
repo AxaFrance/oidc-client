@@ -85,6 +85,10 @@ the grant nonce. API nonce responses are retained without automatic HTTP retries
 Resource code exchange requires a fresh ID token with the transaction nonce and
 parent subject. Resource refresh responses may omit ID tokens; retained identity
 claims do not make an expired ID token invalidate a fresh resource access token.
+For the default session in `access_token_invalid` mode, a refresh without
+`id_token` also keeps the previous identity in worker memory. The refresh
+response excludes the cached claims from validation. The client restores
+the original identity after checking the response, without changing its expiry.
 
 `clear` on a resource resets only that entry and rejects its late responses.
 `clear` on the base configuration removes all nested entries. The worker retains

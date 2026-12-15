@@ -162,6 +162,52 @@ describe('syncTokensAsync events', () => {
   const publishedEventNames = (oidc: Oidc) =>
     (oidc.publishEvent as any).mock.calls.map(([name]) => name);
 
+  it.each(['worker', 'browser'])(
+    'keeps the previous identity after one access-token refresh without an ID token in %s storage',
+    async storage => {
+      vi.stubGlobal('navigator', { locks: undefined, onLine: true });
+      vi.stubGlobal('document', { hidden: false });
+      vi.stubGlobal('window', { sessionStorage: {} });
+      const oidc = createOidc(0);
+      oidc.configuration.token_renew_mode = 'access_token_invalid';
+      const previousClaims = { sub: 'alice', exp: Date.now() / 1000 - 10 };
+      oidc.tokens.idToken = 'previous-id-token';
+      oidc.tokens.idTokenPayload = previousClaims;
+      const session = {
+        initAsync: async () => ({ status: 'LOGGED_IN', tokens: oidc.tokens }),
+        getNonceAsync: async () => ({ nonce: 'nonce' }),
+        setTokens: vi.fn(),
+      };
+      vi.spyOn(initWorkerModule, 'initWorkerAsync').mockResolvedValue(
+        storage === 'worker' ? (session as never) : null,
+      );
+      vi.spyOn(initSessionModule, 'initSession').mockReturnValue(session as never);
+      const network = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            access_token: 'renewed-token',
+            refresh_token: 'rotated-token',
+            expires_in: 300,
+            ...(storage === 'worker' ? { idTokenPayload: null } : {}),
+          }),
+        ),
+      );
+      oidc.getFetch = () => network;
+
+      const result = await renewTokensAndStartTimerResultAsync(oidc);
+
+      expect(network).toHaveBeenCalledTimes(1);
+      expect(result.status).toBe('LOGGED_IN');
+      expect(result.tokens).toMatchObject({
+        accessToken: 'renewed-token',
+        refreshToken: 'rotated-token',
+        idToken: 'previous-id-token',
+        idTokenPayload: previousClaims,
+      });
+      expect(publishedEventNames(oidc)).toContain('token_renewed');
+    },
+  );
+
   it('publishes syncTokensAsync_begin then syncTokensAsync_end once tokens are synchronized', async () => {
     const expiresAt = Date.now() / 1000 + 3600;
     vi.stubGlobal('navigator', { locks: undefined, onLine: true });
