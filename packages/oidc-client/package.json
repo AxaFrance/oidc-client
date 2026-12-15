@@ -6,9 +6,19 @@
   "main": "./dist/index.umd.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "module": "./dist/index.js",
+      "import": "./index.node.mjs",
+      "default": "./dist/index.umd.cjs"
+    },
+    "./package.json": "./package.json"
+  },
   "description": "OpenID Connect & OAuth authentication using native javascript only, compatible with angular, react, vue, svelte, next, etc.",
   "files": [
     "dist",
+    "index.node.mjs",
     "bin",
     "src",
     "README.md",

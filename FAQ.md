@@ -30,6 +30,7 @@ not guarantees that every reported problem is resolved.
 - [How do I use multiple identity providers?](#how-do-i-use-multiple-identity-providers)
 - [How do I call multiple APIs with different audiences?](#how-do-i-call-multiple-apis-with-different-audiences)
 - [Why are React exports missing after a workspace build?](#why-are-react-exports-missing-after-a-workspace-build)
+- [Why does Node or Vite SSR report a missing named export?](#why-does-node-or-vite-ssr-report-a-missing-named-export)
 - [Should I use this client or a Backend for Frontend?](#should-i-use-this-client-or-a-backend-for-frontend)
 - [Does the service worker protect me from XSS?](#does-the-service-worker-protect-me-from-xss)
 - [What should I include in a bug report?](#what-should-i-include-in-a-bug-report)
@@ -160,6 +161,21 @@ Build the workspace with `pnpm build`. React packaging must copy only the worker
 runtime assets; flattening nested worker declarations into React's distribution
 can overwrite its public `index.d.ts`. The React artifact test checks that all
 named exports survive packaging.
+
+## Why does Node or Vite SSR report a missing named export?
+
+Older versions had no `exports` map, so Node ESM, including Vite SSR, loaded
+`dist/index.umd.cjs`. Node cannot detect named exports in that UMD bundle, and
+`import { useOidc } from '@axa-fr/react-oidc'` failed with
+`Named export 'useOidc' not found` ([#1570](https://github.com/AxaFrance/oidc-client/issues/1570)).
+
+`@axa-fr/oidc-client` and `@axa-fr/react-oidc` now declare `exports`. Bundlers
+load `dist/index.js` (the `module` condition) for both `import` and `require()`.
+In Node, `require()` loads `dist/index.umd.cjs`, and `import` loads
+`index.node.mjs`, which re-exports that same build by name and as the default
+export, so both share one `OidcClient` registry. Only the package root and `package.json` are exported, so
+deep imports into `dist/` are not supported. The React artifact test imports both
+packages from Node ESM.
 
 ## Do I need a service worker?
 
