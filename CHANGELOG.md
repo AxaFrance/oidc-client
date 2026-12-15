@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.31.1
+
+- [73f81099](https://github.com/AxaFrance/oidc-client/commit/73f8109948a37ca95f5abdb394738b15acc6be7e) - [skip ci] Update to version 7.31.1 in package.json, 2026-12-15 by *github-actions[bot]*
+- [938bf95a](https://github.com/AxaFrance/oidc-client/commit/938bf95aa9c40e8f666aaf2deac0e37e6451b74e) - fix(oidc): avoid retrying refresh after a cached ID token expires (#1766) (release), 2026-12-15 by *Guillaume Chervet*
+
+
 ## v7.31.0
 
+- [df887fa7](https://github.com/AxaFrance/oidc-client/commit/df887fa7c6776964acfac7a7efb9bc07d1b853ef) - [skip ci] Generate changelog to version 7.31.0, 2026-12-15 by *github-actions[bot]*
 - [78fdcca1](https://github.com/AxaFrance/oidc-client/commit/78fdcca1d8bda2accc616d1bd457e6976df163fc) - [skip ci] Update to version 7.31.0 in package.json, 2026-12-15 by *github-actions[bot]*
 - [298bc626](https://github.com/AxaFrance/oidc-client/commit/298bc626b3ae6c7b4ec439b378b97672f26712f9) - feat(service-worker): allow apps to ignore an unused UserInfo endpoint (#1765) (release), 2026-12-15 by *Guillaume Chervet*
 - [7656c193](https://github.com/AxaFrance/oidc-client/commit/7656c19383f7d7ee06b60f031314384db70ddd69) - chore(deps): group Dependabot security updates by ecosystem (#1764), 2026-12-15 by *Guillaume Chervet*
@@ -351,10 +358,5 @@
 ## v7.25.12
 
 - [f19cca8c](https://github.com/AxaFrance/oidc-client/commit/f19cca8c4a0aa24f5646e13c80610148037e3bad) - fix(oidc-service-worker): stream already consumed (#1558) (release), 2025-04-30 by *Guillaume Chervet*
-
-
-## v7.25.11
-
-- [e5e958a3](https://github.com/AxaFrance/oidc-client/commit/e5e958a34f39ab349b34e094bc17f5df3b49b8f9) - fix(oidc-service-worker): missing body (#1556) (release), 2025-04-29 by *Guillaume Chervet*
 
 
