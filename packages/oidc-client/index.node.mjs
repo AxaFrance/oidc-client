@@ -30,3 +30,6 @@ export const {
   isServiceWorkerMessageType,
   signalServiceWorkerAsync,
 } = cjs;
+
+// Keeps `import pkg from` working, as it did when Node loaded the CommonJS build directly.
+export default cjs;

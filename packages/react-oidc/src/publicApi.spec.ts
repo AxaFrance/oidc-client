@@ -83,12 +83,15 @@ describe('published React declarations', () => {
           `import { createRequire } from 'node:module';
 const esm = await import('${packageName}');
 const commonjs = createRequire(import.meta.url)('${packageName}');
-console.log(JSON.stringify(Object.keys(commonjs).filter(name => esm[name] !== commonjs[name])));`,
+console.log(JSON.stringify({
+  defaultIsCommonjs: esm.default === commonjs,
+  differing: Object.keys(commonjs).filter(name => esm[name] !== commonjs[name]),
+}));`,
         ],
         { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' },
       );
       expect(result.stderr).toBe('');
-      expect(JSON.parse(result.stdout)).toEqual([]);
+      expect(JSON.parse(result.stdout)).toEqual({ defaultIsCommonjs: true, differing: [] });
     },
     30_000,
   );

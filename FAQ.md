@@ -163,8 +163,8 @@ Older versions had no `exports` map, so Node ESM, including Vite SSR, loaded
 `@axa-fr/oidc-client` and `@axa-fr/react-oidc` now declare `exports`. Bundlers
 load `dist/index.js` (the `module` condition) for both `import` and `require()`.
 In Node, `require()` loads `dist/index.umd.cjs`, and `import` loads
-`index.node.mjs`, which re-exports that same build by name, so both share one
-`OidcClient` registry. Only the package root and `package.json` are exported, so
+`index.node.mjs`, which re-exports that same build by name and as the default
+export, so both share one `OidcClient` registry. Only the package root and `package.json` are exported, so
 deep imports into `dist/` are not supported. The React artifact test imports both
 packages from Node ESM.
 
