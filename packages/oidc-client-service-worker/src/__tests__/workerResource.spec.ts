@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getResourceContextName, RESOURCE_TOKEN_REQUEST_HEADER } from '../resource';
-import type { DomainDetails } from '../types';
+import type { DomainDetails, OidcServerConfiguration } from '../types';
 
 interface WorkerEvent {
   request?: Request;
@@ -24,6 +24,7 @@ const source = readFileSync(new URL('../../dist/OidcServiceWorker.js', import.me
 let handlers: Map<string, (event: WorkerEvent) => void | Promise<void>>;
 let network: ReturnType<typeof vi.fn<typeof fetch>>;
 let trustedDomain: DomainDetails;
+let oidcServerConfiguration: OidcServerConfiguration;
 let configuration: {
   token_renew_mode: string;
   demonstrating_proof_of_possession: boolean;
@@ -104,13 +105,7 @@ const init = (context = 'default', tabId = 'tab-one'): Promise<Record<string, un
     'init',
     context,
     {
-      oidcServerConfiguration: {
-        issuer,
-        authorizationEndpoint: `${issuer}/authorize`,
-        tokenEndpoint: `${issuer}/token`,
-        revocationEndpoint: `${issuer}/revoke`,
-        userInfoEndpoint: `${issuer}/userinfo`,
-      },
+      oidcServerConfiguration,
       oidcConfiguration: configuration,
       where: 'test',
     },
@@ -139,6 +134,13 @@ const login = async (tabId = 'tab-one'): Promise<Record<string, unknown>> => {
 
 beforeEach(() => {
   handlers = new Map();
+  oidcServerConfiguration = {
+    issuer,
+    authorizationEndpoint: `${issuer}/authorize`,
+    tokenEndpoint: `${issuer}/token`,
+    revocationEndpoint: `${issuer}/revoke`,
+    userInfoEndpoint: `${issuer}/userinfo`,
+  };
   configuration = {
     token_renew_mode: 'access_token_invalid',
     demonstrating_proof_of_possession: false,
@@ -224,6 +226,58 @@ beforeEach(() => {
 });
 
 afterEach(() => vi.restoreAllMocks());
+
+describe('standalone Service Worker UserInfo handling', () => {
+  const userInfoEndpoint = 'https://profile.example.com/userinfo';
+
+  it('requires trust for a separate UserInfo host by default', async () => {
+    oidcServerConfiguration.userInfoEndpoint = userInfoEndpoint;
+    expect((await init()).error).toContain(`Domain ${userInfoEndpoint} is not trusted`);
+  });
+
+  it('injects the default token at a trusted UserInfo endpoint without an API rule', async () => {
+    oidcServerConfiguration.userInfoEndpoint = userInfoEndpoint;
+    trustedDomain.oidcDomains = [issuer, userInfoEndpoint];
+    await login();
+    await dispatch(new Request(userInfoEndpoint));
+    const request = network.mock.calls.at(-1)?.[0];
+    expect(request instanceof Request && request.headers.get('Authorization')).toBe(
+      'Bearer default-secret',
+    );
+  });
+
+  it('allows login without trusting an ignored UserInfo host and sends it no token', async () => {
+    oidcServerConfiguration.userInfoEndpoint = userInfoEndpoint;
+    trustedDomain.ignoreUserInfoEndpoint = true;
+    expect((await init()).error).toBeUndefined();
+    const tokens = await login();
+    expect(tokens.access_token).toContain('ACCESS_TOKEN_SECURED_BY_OIDC_SERVICE_WORKER');
+    await dispatch(new Request(userInfoEndpoint));
+    const request = network.mock.calls.at(-1)?.[0];
+    expect(request instanceof Request && request.headers.get('Authorization')).toBeNull();
+  });
+
+  it('still applies an explicit API rule to the ignored UserInfo URL', async () => {
+    oidcServerConfiguration.userInfoEndpoint = userInfoEndpoint;
+    trustedDomain.ignoreUserInfoEndpoint = true;
+    trustedDomain.accessTokenDomains = [userInfoEndpoint];
+    await login();
+    await dispatch(new Request(userInfoEndpoint));
+    const request = network.mock.calls.at(-1)?.[0];
+    expect(request instanceof Request && request.headers.get('Authorization')).toBe(
+      'Bearer default-secret',
+    );
+  });
+
+  it.each(['issuer', 'tokenEndpoint', 'revocationEndpoint'] as const)(
+    'still validates %s when ignoring UserInfo',
+    async endpoint => {
+      trustedDomain.ignoreUserInfoEndpoint = true;
+      oidcServerConfiguration[endpoint] = 'https://other.example.com/';
+      expect((await init()).error).toContain('Domain https://other.example.com/ is not trusted');
+    },
+  );
+});
 
 describe('standalone Service Worker resource integration', () => {
   it('preserves legacy init messages, default renewal, API injection, revocation and clearing', async () => {

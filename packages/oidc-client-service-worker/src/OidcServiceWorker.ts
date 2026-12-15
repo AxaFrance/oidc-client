@@ -694,7 +694,11 @@ const handleMessageAsync = async (event: ExtendableMessageEvent): Promise<void> 
       return;
 
     case 'init': {
-      const oidcServerConfiguration = data.data.oidcServerConfiguration;
+      // Remove ignored UserInfo metadata before both validation and token routing.
+      const oidcServerConfiguration =
+        !Array.isArray(trustedDomain) && trustedDomain.ignoreUserInfoEndpoint === true
+          ? { ...data.data.oidcServerConfiguration, userInfoEndpoint: '' }
+          : data.data.oidcServerConfiguration;
       const domains = getDomains(trustedDomain, 'oidc');
 
       if (!domains.some(domain => domain === acceptAnyDomainToken)) {

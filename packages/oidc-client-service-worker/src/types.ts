@@ -3,6 +3,7 @@ import type { OidcResourceConfiguration } from './resource';
 export type DomainDetails = {
   domains?: Domain[];
   oidcDomains?: Domain[];
+  ignoreUserInfoEndpoint?: boolean;
   accessTokenDomains?: Domain[];
   showAccessToken: boolean;
   convertAllRequestsToCorsExceptNavigate?: boolean;

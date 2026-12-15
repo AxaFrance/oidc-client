@@ -277,6 +277,11 @@ export function UserGreeting(): React.JSX.Element {
 
 The hook also returns `reloadOidcUser()`. Use `useOidcUser<MyUserInfo>(configurationName?, demonstratingProofOfPossession?)` for custom claims, where `MyUserInfo` extends `OidcUserInfo`.
 
+If the claims in `useOidcIdToken().idTokenPayload` are sufficient and your app
+never calls UserInfo, leave `preload_user_info` off. In worker mode you can set
+[`ignoreUserInfoEndpoint: true`](../oidc-client-service-worker/README.md#trusted-domains)
+in `OidcTrustedDomains.js` to avoid trusting a separate UserInfo host.
+
 ### Hook reference
 
 | Hook                                                                  | Return values                                                                                            |

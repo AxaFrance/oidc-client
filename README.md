@@ -169,7 +169,9 @@ refresh grants may omit ID tokens.
 - Use HTTPS in production. Service workers require a secure context; localhost
   is suitable for development.
 - Restrict `OidcTrustedDomains.js` to the provider endpoints and API URLs that
-  should receive tokens. Review these rules whenever you add an API.
+  should receive tokens. If your app never calls UserInfo, the worker can
+  [ignore the discovered UserInfo endpoint](./packages/oidc-client-service-worker/README.md#trusted-domains)
+  with `ignoreUserInfoEndpoint: true`.
 - Keep `OidcServiceWorker.js` aligned with the installed library version using the
   copy command and `postinstall` instructions in the package guides.
 - Decide explicitly whether to permit fallback to browser storage or require the

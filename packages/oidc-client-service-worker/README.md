@@ -165,10 +165,17 @@ const trustedDomains = {
 every named client or `OidcProvider`. These rules use regular-expression matching,
 including when rules are strings. Anchor patterns, escape hostname dots, and
 include a host or path boundary so that lookalike URLs do not match.
-Include the actual OIDC endpoint origins
-if your provider serves discovery, tokens, or user information from different
-hosts. Allow only the API destinations that should receive this configuration's
-access token; do not copy the demo allowlist into production.
+The worker checks the issuer, token endpoint, revocation endpoint and UserInfo
+endpoint against `oidcDomains` at initialization when present. By default, a
+trusted UserInfo endpoint receives the access token even without a separate
+`accessTokenDomains` rule.
+
+If your app never calls UserInfo, add `ignoreUserInfoEndpoint: true` alongside
+`oidcDomains` in the matching entry. The worker skips that endpoint's trust
+check and removes its automatic token handling. Independent API rules in
+`accessTokenDomains` or `domains` still apply. This setting does not block
+requests or disable client-side UserInfo calls. Leave `preload_user_info` off
+and avoid `useOidcUser()` and `userInfoAsync()` when using this option.
 
 Use `oidcClient.fetchWithTokens(fetch)` in vanilla applications or `useOidcFetch()`
 in React. In particular, `allowMultiTabLogin: true` **requires** the OIDC fetch
