@@ -32,6 +32,22 @@ manifests and tooling configurations belong in the workspace package.
 [`vite.config.js`](vite.config.js) does not fix a port; a busy port may cause Vite
 to choose another. Register the actual browser origin with your identity provider.
 
+## GitHub Pages
+
+On pushes to `main`, the [Pages workflow](../../README.md#github-pages) publishes the
+[React demo](https://axafrance.github.io/oidc-client/react/) under
+`/oidc-client/react/`. The router, worker and OIDC return paths share this base.
+The default login and silent callbacks end in `authentication/callback/` and
+`authentication/silent-callback/`. Multi Auth uses
+`multi-auth/authentification/callback/` and
+`multi-auth/authentification/silent-callback/` for the standard configurations.
+The Google example uses `multi-auth/callback-google/` and
+`multi-auth/silent-callback-google/`. The legacy hash example adds its fragment
+after `multi-auth/authentification/`.
+
+The provider must accept the full URLs and browser origin. The Pages build
+omits the JavaScript executor. Use local OpenIddict for the resource APIs.
+
 ## Configuration and callbacks
 
 - [`src/configurations.ts`](src/configurations.ts) defines the default provider,
@@ -59,7 +75,7 @@ Changing `dpop` resets this tab's demo OIDC sessions, resource tokens and proof
 keys and releases the demo worker before obtaining a fresh grant. The Alice
 provider cookie is retained. Close other tabs of this demo before changing modes.
 
-In online mode, the following suffixes are appended to `window.location.origin`.
+In online mode at the domain root, these suffixes are appended to `window.location.origin`.
 For example, the default login callback is normally
 `http://localhost:5173/authentication/callback`.
 
@@ -144,7 +160,7 @@ the button. Close other demo tabs before changing storage modes.
 
 ## Service worker behavior
 
-The online default configuration enables `/OidcServiceWorker.js` but sets
+The online default configuration enables `OidcServiceWorker.js` under the demo base path and sets
 `service_worker_only: false`, allowing fallback when the worker cannot be used.
 Local mode defaults to `worker=on` and requires worker support instead of falling
 back. Selecting `worker=off` uses browser storage; startup first unregisters the

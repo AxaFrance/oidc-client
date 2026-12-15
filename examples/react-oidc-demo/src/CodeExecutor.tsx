@@ -4,6 +4,8 @@ const CodeExecutor: React.FC = () => {
   const [code, setCode] = useState<string>('');
   const [output, setOutput] = useState<string>('');
 
+  if (import.meta.env.MODE === 'pages') return null;
+
   const executeCode = () => {
     try {
       const result = eval(`

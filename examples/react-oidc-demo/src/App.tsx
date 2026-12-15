@@ -2,6 +2,7 @@ import { OidcProvider, withOidcSecure } from '@axa-fr/react-oidc';
 import React, { useReducer } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 
+import { basePath } from '../../shared/demoUrls';
 import CodeExecutor from './CodeExecutor';
 import { configurationIdentityServer, demoEnvironment } from './configurations.js';
 import { FetchUserHoc, FetchUserHook } from './FetchUser.js';
@@ -38,7 +39,7 @@ function App() {
   return (
     <>
       <OidcProvider configuration={configurationIdentityServer} onEvent={onEvent}>
-        <BrowserRouter>
+        <BrowserRouter basename={basePath}>
           <p className="container mt-2" data-testid="demo-mode">
             Provider:{' '}
             {demoEnvironment.provider === 'openiddict' ? 'OpenIddict (local)' : 'Duende (online)'} |
@@ -46,7 +47,7 @@ function App() {
             {demoEnvironment.isDpop ? 'DPoP' : 'Bearer'}
           </p>
           <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
-            <a className="navbar-brand" href="/">
+            <a className="navbar-brand" href={basePath}>
               @axa-fr/react-oidc
             </a>
             <button

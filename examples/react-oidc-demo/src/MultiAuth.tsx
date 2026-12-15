@@ -7,6 +7,7 @@ import {
 } from '@axa-fr/react-oidc';
 import React, { type ChangeEvent, type ReactElement, useReducer, useState } from 'react';
 
+import { demoCallbacks } from '../../shared/demoUrls';
 import { withDemoProvider } from '../../shared/provider';
 import { describeDemoError } from '../../shared/resourcePlayground';
 import {
@@ -174,62 +175,53 @@ export const MultiAuthContainer = () => {
   const [isSessionLost, setIsSessionLost] = useState(false);
   const [configurationName, setConfigurationName] = useState(sessionStorage.configurationName);
   const [events, dispatch] = useReducer(reducer, []);
-  const callBack = window.location.origin + '/multi-auth/authentification/callback';
-  const silent_redirect_uri =
-    window.location.origin + '/multi-auth/authentification/silent-callback';
+  const callbacks = demoCallbacks('multi-auth/authentification');
   const configurations = {
     config_without_discovery: {
       ...configurationIdentityServerWithoutDiscovery,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
     },
     config_classic: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
       scope: 'openid profile email api offline_access',
       client_id: 'interactive.public.short',
     },
     config_without_refresh_token: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
       scope: 'openid profile email api',
     },
     config_without_silent_login: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
+      ...callbacks,
       silent_redirect_uri: '',
       scope: 'openid profile email api offline_access',
     },
     config_with_monitor_session: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
       monitor_session: true,
     },
     config_without_refresh_token_silent_login: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
+      ...callbacks,
       silent_redirect_uri: '',
       scope: 'openid profile email api',
     },
     config_show_access_token: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
     },
     config_google: { ...configurationGoogle },
     config_with_hash: { ...configurationIdentityServerWithHash },
     config_separate_oidc_access_token_domains: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
     },
     config_with_dpop: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
       demonstrating_proof_of_possession: true,
       /*demonstrating_proof_of_possession_configuration: {
                 importKeyAlgorithm: {
@@ -249,8 +241,7 @@ export const MultiAuthContainer = () => {
     },
     config_multi_tab_login: {
       ...configurationIdentityServer,
-      redirect_uri: callBack,
-      silent_redirect_uri,
+      ...callbacks,
       scope: 'openid profile email api offline_access',
       client_id: 'interactive.public.short',
     },

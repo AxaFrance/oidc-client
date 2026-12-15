@@ -1,5 +1,6 @@
 import { getParseQueryStringFromLocation, OidcClient } from '@axa-fr/oidc-client';
 
+import { basePath, demoCallbacks, demoWorker, isPages } from '../../shared/demoUrls';
 import {
   getDemoEnvironment,
   prepareDemoWorkerAsync,
@@ -78,6 +79,7 @@ class Router {
 }
 
 const display = (element: any) => {
+  if (import.meta.env.MODE === 'pages') return;
   // @ts-ignore
   element.innerHTML = `<hr/><div>
             <h2>Game Hack Challenge</h2>
@@ -131,13 +133,12 @@ export const execute = async (): Promise<void> => {
   const configuration = withDemoProvider(
     {
       client_id: 'interactive.public.short',
-      redirect_uri: window.location.origin + '/#/authentication/callback',
-      silent_redirect_uri: window.location.origin + '/#/authentication/silent-callback',
+      ...demoCallbacks(isPages ? 'authentication' : '#/authentication'),
       scope: 'openid profile email api offline_access',
       authority: 'https://demo.duendesoftware.com',
       par: 'auto' as const,
       refresh_time_before_tokens_expiration_in_second: 40,
-      service_worker_relative_url: '/OidcServiceWorker.js',
+      ...demoWorker,
       service_worker_only: true,
     },
     environment,
@@ -151,9 +152,10 @@ export const execute = async (): Promise<void> => {
 
   const vanillaOidc = OidcClient.getOrCreate(() => fetch)(configuration);
 
+  const pathCallbacks = isPages || environment.provider === 'openiddict';
   if (
-    environment.provider === 'openiddict' &&
-    window.location.pathname === '/authentication/silent-login'
+    pathCallbacks &&
+    window.location.pathname === new URL(configuration.silent_login_uri!).pathname
   ) {
     const parameters = getParseQueryStringFromLocation(window.location.href);
     const { state: _state, scope, ...extras } = parameters;
@@ -164,8 +166,8 @@ export const execute = async (): Promise<void> => {
     return;
   }
   if (
-    environment.provider === 'openiddict' &&
-    window.location.pathname === '/authentication/silent-callback'
+    pathCallbacks &&
+    window.location.pathname === new URL(configuration.silent_redirect_uri!).pathname
   ) {
     vanillaOidc
       .tryKeepExistingSessionAsync()
@@ -188,7 +190,7 @@ export const execute = async (): Promise<void> => {
             <h2>Loading callback</h2>
         </div>`;
     vanillaOidc.loginCallbackAsync().then(() => {
-      router.getCustomHistory().replaceState('/');
+      router.getCustomHistory().replaceState(basePath);
       display(game);
       // @ts-ignore
       root.innerHTML = `<div>
@@ -224,7 +226,7 @@ export const execute = async (): Promise<void> => {
             <h1>Login demo</h1>
             <h2>Loading</h2>
         </div>`;
-        vanillaOidc.loginAsync('/');
+        vanillaOidc.loginAsync(basePath);
       }
       display(game);
       // @ts-ignore
