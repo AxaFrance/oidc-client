@@ -10,6 +10,7 @@ not guarantees that every reported problem is resolved.
 
 - [How do I test RFC 8707 locally with OpenIddict?](#how-do-i-test-rfc-8707-locally-with-openiddict)
 - [Do I need a service worker?](#do-i-need-a-service-worker)
+- [Do I need to trust an unused UserInfo endpoint?](#do-i-need-to-trust-an-unused-userinfo-endpoint)
 - [Why is my access token a placeholder?](#why-is-my-access-token-a-placeholder)
 - [Why does my API return 401, especially with multiple tabs?](#why-does-my-api-return-401-especially-with-multiple-tabs)
 - [Why does my API reject the DPoP target URI?](#why-does-my-api-reject-the-dpop-target-uri)
@@ -191,6 +192,19 @@ prevent authentication from proceeding without it in your integration.
 When testing a switch away from worker mode, unregister the application's old
 OIDC worker in browser developer tools and reload the page. Removing the
 configuration does not unregister an already installed worker.
+
+## Do I need to trust an unused UserInfo endpoint?
+
+By default the worker checks UserInfo during initialization, even if you only
+read ID-token claims. If your provider advertises UserInfo on a separate host
+such as Microsoft Graph and your app never uses it, set
+`ignoreUserInfoEndpoint: true` next to `oidcDomains` in the matching
+[`OidcTrustedDomains.js` entry](./packages/oidc-client-service-worker/README.md#trusted-domains).
+Deploy the updated worker and keep `preload_user_info` off.
+
+The worker no longer adds a token based on the UserInfo URL. Separate API
+rules still apply. If you later use `useOidcUser()` or `userInfoAsync()`,
+remove the option and trust the actual UserInfo endpoint.
 
 ## Why is my access token a placeholder?
 
