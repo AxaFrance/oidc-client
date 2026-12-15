@@ -83,6 +83,13 @@ repository root.
 
 ## How are dependency vulnerabilities checked?
 
+[Dependabot](./.github/dependabot.yml) uses the `npm` ecosystem for the pnpm
+workspace. NuGet and GitHub Actions each have their own security group.
+GitHub requires a schedule, but `open-pull-requests-limit: 0` disables routine
+version PRs. [Security updates](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates)
+can still open as soon as a fix is available. Dependabot may open separate PRs
+when it cannot group fixes.
+
 Use the pnpm version pinned in [`package.json`](./package.json). From the
 repository root, run `pnpm install --frozen-lockfile` followed by
 `pnpm audit --audit-level low`.
