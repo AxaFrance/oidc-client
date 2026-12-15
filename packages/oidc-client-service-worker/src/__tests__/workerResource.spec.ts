@@ -971,3 +971,63 @@ describe('standalone Service Worker resource integration', () => {
     expect((await init(getResourceContextName('default', resourceA))).tokens).toBeNull();
   });
 });
+
+describe('standalone Service Worker refresh token rotation', () => {
+  it('accepts a single access-token refresh without a new ID token after the old one expires', async () => {
+    const original = await login();
+    const refresh = () =>
+      tokenRequest({
+        grant_type: 'refresh_token',
+        refresh_token: String(original.refresh_token),
+      });
+    vi.spyOn(Date.prototype, 'getTime').mockReturnValue(Date.now() + 3_601_000);
+    network.mockClear();
+
+    const response = await refresh();
+    expect(network).toHaveBeenCalledTimes(1);
+    expect(lastRequestParameters().get('refresh_token')).toBe('refresh-0');
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      access_token: original.access_token,
+      refresh_token: original.refresh_token,
+      idTokenPayload: null,
+    });
+    expect((await init()).tokens).toMatchObject({ idTokenPayload: { sub: 'user-one' } });
+
+    expect((await refresh()).ok).toBe(true);
+    expect(lastRequestParameters().get('refresh_token')).toBe('refresh-1');
+  });
+
+  it('rejects a newly returned expired ID token even in access-token renewal mode', async () => {
+    const original = await login();
+    network.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          access_token: 'new-access',
+          expires_in: 120,
+          id_token: jwt({ iss: issuer, nonce: 'nonce', exp: Date.now() / 1000 - 10 }),
+        }),
+      ),
+    );
+    const response = await tokenRequest({
+      grant_type: 'refresh_token',
+      refresh_token: String(original.refresh_token),
+    });
+    expect(response.ok).toBe(false);
+    expect((await init()).tokens).toMatchObject({ id_token: original.id_token });
+  });
+
+  it.each(['id_token_invalid', 'access_token_or_id_token_invalid'])(
+    'still enforces ID token expiry with %s',
+    async mode => {
+      configuration.token_renew_mode = mode;
+      const original = await login();
+      vi.spyOn(Date.prototype, 'getTime').mockReturnValue(Date.now() + 3_601_000);
+      const response = await tokenRequest({
+        grant_type: 'refresh_token',
+        refresh_token: String(original.refresh_token),
+      });
+      expect(response.ok).toBe(false);
+    },
+  );
+});

@@ -96,6 +96,11 @@ in the worker; the application receives placeholders instead. Without the worker
 the client manages tokens in browser storage and the authenticated fetch wrapper
 adds the access token to API requests.
 
+With `token_renew_mode: 'access_token_invalid'`, a refresh can succeed after
+the previous ID token expires if the provider omits a new one. The client
+retains the original identity claims and their expiry. See the
+[refresh troubleshooting guide](./FAQ.md#why-do-i-see-two-refresh-requests-in-worker-mode).
+
 Routine service-worker synchronization checks for script updates at most once
 per hour per registration within a page. Cold starts and version-mismatch
 recovery still check for updates. See the [worker update FAQ](./FAQ.md#why-do-i-see-service-worker-script-update-requests).

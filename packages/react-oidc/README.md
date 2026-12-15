@@ -293,6 +293,10 @@ in `OidcTrustedDomains.js` to avoid trusting a separate UserInfo host.
 
 `login(callbackPath?, extras?, silentLoginOnly?, scope?)`, `logout(callbackPath?, extras?)`, and `renewTokens(extras?)` return promises.
 
+In `access_token_invalid` mode, `useOidcIdToken()` keeps the previous ID token
+and claims if a refresh response omits `id_token`. Their expiry stays unchanged.
+See the [worker refresh FAQ](../../FAQ.md#why-do-i-see-two-refresh-requests-in-worker-mode).
+
 If core renewal returns no tokens (for example, after an `invalid_grant` response
 or when no renewal timer exists), the hook's `renewTokens()` resolves with
 `accessToken`, `accessTokenPayload`, `idToken`, and `idTokenPayload` set to `null`.
