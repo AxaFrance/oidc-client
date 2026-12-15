@@ -36,7 +36,6 @@ not guarantees that every reported problem is resolved.
 - [Why does CI fail to locate pnpm during Node setup?](#why-does-ci-fail-to-locate-pnpm-during-node-setup)
 - [How are dependency vulnerabilities checked?](#how-are-dependency-vulnerabilities-checked)
 - [How do I check the GitHub Pages demos?](#how-do-i-check-the-github-pages-demos)
-- [Why can an Azure demo deployment fail after a successful build?](#why-can-an-azure-demo-deployment-fail-after-a-successful-build)
 
 ## How do I test RFC 8707 locally with OpenIddict?
 
@@ -115,6 +114,7 @@ A clean report covers only advisories known to the queried registry at that time
 
 Select **GitHub Actions** as the source in **Settings → Pages**. Check the
 [workflow](./.github/workflows/pages.yml) for the latest `main` deployment.
+Pull requests run the static site tests without publishing a preview.
 The build targets the default project URL under `/oidc-client/`. A custom domain
 serving the project at `/` would require changing the Vite base paths.
 
@@ -132,13 +132,6 @@ and [vanilla](./examples/oidc-client-demo/README.md#github-pages) guides list th
 paths. Deployment does not register clients with external providers. Use
 [local OpenIddict](./examples/openiddict-server/README.md) to test the complete
 flow with the fixture APIs.
-
-## Why can an Azure demo deployment fail after a successful build?
-
-Azure Static Web Apps can reject a deployment when the app has reached its
-maximum number of staging environments. An app administrator must remove an
-unused staging environment before retrying the deployment. Updating npm
-dependencies does not resolve this Azure quota.
 
 ## How do I call multiple APIs with different audiences?
 

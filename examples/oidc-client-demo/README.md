@@ -31,7 +31,7 @@ The origin you use must match the identity provider's client registration.
 
 ## GitHub Pages
 
-The [Pages build](../../README.md#github-pages) serves the
+On pushes to `main`, the [Pages workflow](../../README.md#github-pages) publishes the
 [vanilla demo](https://axafrance.github.io/oidc-client/vanilla/) and its worker
 under `/oidc-client/vanilla/`. It uses path-based callbacks at
 `/oidc-client/vanilla/authentication/callback/` and

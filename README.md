@@ -226,8 +226,8 @@ demo production builds, .NET tests and Chromium end-to-end scenarios.
 ### GitHub Pages
 
 The [Pages workflow](./.github/workflows/pages.yml) builds and tests both Vite
-demos on pull requests to `main`. Pushes to `main` publish them together at
-[the project site](https://axafrance.github.io/oidc-client/) with separate
+demos on pull requests to `main` without publishing previews. Pushes to `main`
+publish both demos to [the GitHub Pages site](https://axafrance.github.io/oidc-client/) with separate
 [React](https://axafrance.github.io/oidc-client/react/) and
 [vanilla JavaScript](https://axafrance.github.io/oidc-client/vanilla/) paths.
 For the first deployment, select **GitHub Actions** in **Settings → Pages →
@@ -235,9 +235,7 @@ Build and deployment → Source**. You can also run the workflow manually on `ma
 
 Pages serves static files. Sign-in depends on Duende accepting the new origin
 and exact callback URLs. See the [Pages FAQ](./FAQ.md#how-do-i-check-the-github-pages-demos)
-for local verification and provider requirements. The existing Azure
-[React](https://black-rock-0dc6b0d03.1.azurestaticapps.net/) and
-[vanilla](https://icy-glacier-004ab4303.2.azurestaticapps.net/) deployments are independent.
+for local verification and provider requirements.
 
 ### Local setup
 

@@ -34,7 +34,7 @@ to choose another. Register the actual browser origin with your identity provide
 
 ## GitHub Pages
 
-The [Pages build](../../README.md#github-pages) serves the
+On pushes to `main`, the [Pages workflow](../../README.md#github-pages) publishes the
 [React demo](https://axafrance.github.io/oidc-client/react/) under
 `/oidc-client/react/`. The router, worker and OIDC return paths share this base.
 The default login and silent callbacks end in `authentication/callback/` and
