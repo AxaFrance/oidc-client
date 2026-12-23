@@ -10,6 +10,14 @@ import {
   OidcErrorCode,
 } from './oidcError';
 
+const getUserInfoStorageKey = (configurationName: string): string =>
+  `oidc.${configurationName}.userInfo`;
+
+export const clearUserInfoCache = (oidc: Oidc): void => {
+  oidc.userInfo = null;
+  delete oidc.configuration.storage?.[getUserInfoStorageKey(oidc.configurationName)];
+};
+
 export const userInfoAsync =
   (oidc: Oidc) =>
   async (noCache = false, demonstrating_proof_of_possession = false) => {
@@ -19,7 +27,8 @@ export const userInfoAsync =
       }
       // Check storage cache
       const stored =
-        !noCache && oidc.configuration.storage?.getItem(`oidc.${oidc.configurationName}.userInfo`);
+        !noCache &&
+        oidc.configuration.storage?.getItem(getUserInfoStorageKey(oidc.configurationName));
       if (stored) {
         oidc.userInfo = JSON.parse(stored);
         return oidc.userInfo;
@@ -64,7 +73,7 @@ export const userInfoAsync =
       // Store in cache
       if (userInfo) {
         oidc.configuration.storage?.setItem(
-          `oidc.${oidc.configurationName}.userInfo`,
+          getUserInfoStorageKey(oidc.configurationName),
           JSON.stringify(userInfo),
         );
       }

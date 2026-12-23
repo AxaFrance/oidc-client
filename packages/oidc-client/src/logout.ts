@@ -13,6 +13,7 @@ import {
 import { performRevocationRequestAsync, TOKEN_TYPE } from './requests.js';
 import timer from './timer.js';
 import { StringMap } from './types.js';
+import { clearUserInfoCache } from './user.js';
 
 export const oidcLogoutTokens = {
   access_token: 'access_token',
@@ -63,6 +64,8 @@ export const destroyAsync = oidc => async status => {
     await session.clearAsync(status);
   } else {
     await serviceWorker.clearAsync(status);
+    // The worker holds the tokens, but the user info cache is in the page storage.
+    clearUserInfoCache(oidc);
   }
   oidc.tokens = null;
   oidc.userInfo = null;
