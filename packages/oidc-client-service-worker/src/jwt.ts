@@ -175,13 +175,10 @@ const thumbprint = (w: any) => async (jwk, digestAlgorithm: AlgorithmIdentifier)
   // lexigraphically sorted, no spaces
   switch (jwk.kty) {
     case 'EC':
-      sortedPub = '{"crv":"CRV","kty":"EC","x":"X","y":"Y"}'
-        .replace('CRV', jwk.crv)
-        .replace('X', jwk.x)
-        .replace('Y', jwk.y);
+      sortedPub = `{"crv":"${jwk.crv}","kty":"EC","x":"${jwk.x}","y":"${jwk.y}"}`;
       break;
     case 'RSA':
-      sortedPub = '{"e":"E","kty":"RSA","n":"N"}'.replace('E', jwk.e).replace('N', jwk.n);
+      sortedPub = `{"e":"${jwk.e}","kty":"RSA","n":"${jwk.n}"}`;
       break;
     default:
       throw new Error('Unknown or not implemented JWK type');
