@@ -3,9 +3,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { eventNames } from './events';
-import { ILOidcLocation } from './location';
+import { ILOidcLocation, OidcLocation } from './location';
 import { clearSessionAsync, logoutAsync } from './logout';
+import Oidc from './oidc';
 import { OidcErrorCode } from './oidcError';
+import type { Tokens } from './parseTokens';
 
 describe('Logout test suite', () => {
   const expectedFinalUrl =
@@ -99,9 +101,10 @@ describe('Logout test suite', () => {
           }),
         destroyAsync: () => Promise.resolve(),
         logoutSameTabAsync: () => Promise.resolve(),
+        publishEvent: () => undefined,
       };
 
-      const oidcDatabase = { default: () => oidc };
+      const oidcDatabase = { default: oidc };
 
       let finalUrl = '';
       class OidcLocationMock implements ILOidcLocation {
@@ -395,12 +398,57 @@ describe('Logout test suite', () => {
         logoutSameTabAsync: vi.fn().mockResolvedValue(undefined),
         publishEvent: () => undefined,
       };
-      const sibling: any = { configuration: { client_id: 'other' } };
+      const sibling: any = {
+        configuration: { client_id: 'other' },
+        logoutSameTabAsync: vi.fn().mockResolvedValue(undefined),
+      };
       const oidcDatabase = { default: oidc, other: sibling };
 
       await clearSessionAsync(oidc, oidcDatabase)();
 
-      expect(oidc.logoutSameTabAsync).toHaveBeenCalledWith('interactive.public.short', 'sub-123');
+      expect(sibling.logoutSameTabAsync).toHaveBeenCalledExactlyOnceWith(
+        'interactive.public.short',
+        'sub-123',
+      );
+      expect(oidc.logoutSameTabAsync).not.toHaveBeenCalled();
+    });
+
+    it('logs out a session-monitoring sibling of the same client and user', async () => {
+      const buildOidc = (name: string): Oidc => {
+        const oidc = new Oidc(
+          {
+            client_id: 'interactive.public.short',
+            redirect_uri: 'http://localhost:4200/authentication/callback',
+            scope: 'openid',
+            authority: 'http://api',
+            authority_configuration: {
+              issuer: 'http://api',
+              authorization_endpoint: 'http://api/connect/authorize',
+              token_endpoint: 'http://api/connect/token',
+              userinfo_endpoint: 'http://api/connect/userinfo',
+              end_session_endpoint: 'http://api/connect/endsession',
+              revocation_endpoint: 'http://api/connect/revocation',
+            },
+            monitor_session: true,
+            storage: {} as Storage,
+          },
+          name,
+          () => vi.fn(),
+          new OidcLocation(),
+        );
+        oidc.tokens = { idTokenPayload: { sub: 'sub-123' } } as Tokens;
+        return oidc;
+      };
+      const oidc = buildOidc('default');
+      const sibling = buildOidc('api');
+      const siblingEvents: string[] = [];
+      sibling.subscribeEvents((name: string) => siblingEvents.push(name));
+
+      await clearSessionAsync(oidc, { default: oidc, api: sibling })();
+
+      expect(oidc.tokens).toBeNull();
+      expect(sibling.tokens).toBeNull();
+      expect(siblingEvents).toContain(eventNames.logout_from_same_tab);
     });
   });
 });
