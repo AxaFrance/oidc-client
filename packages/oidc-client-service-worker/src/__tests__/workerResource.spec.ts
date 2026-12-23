@@ -24,6 +24,7 @@ const source = readFileSync(new URL('../../dist/OidcServiceWorker.js', import.me
 let handlers: Map<string, (event: WorkerEvent) => void | Promise<void>>;
 let network: ReturnType<typeof vi.fn<typeof fetch>>;
 let trustedDomain: DomainDetails;
+let trustedDomains: Record<string, DomainDetails>;
 let oidcServerConfiguration: OidcServerConfiguration;
 let configuration: {
   token_renew_mode: string;
@@ -112,15 +113,15 @@ const init = (context = 'default', tabId = 'tab-one'): Promise<Record<string, un
     tabId,
   );
 
-const login = async (tabId = 'tab-one'): Promise<Record<string, unknown>> => {
-  await init('default', tabId);
-  await message('setNonce', 'default', { nonce: { nonce: 'nonce' } }, tabId);
-  await message('setCodeVerifier', 'default', { codeVerifier: 'actual-verifier' }, tabId);
-  const verifier = await message('getCodeVerifier', 'default', null, tabId);
+const login = async (tabId = 'tab-one', context = 'default'): Promise<Record<string, unknown>> => {
+  await init(context, tabId);
+  await message('setNonce', context, { nonce: { nonce: 'nonce' } }, tabId);
+  await message('setCodeVerifier', context, { codeVerifier: 'actual-verifier' }, tabId);
+  const verifier = await message('getCodeVerifier', context, null, tabId);
   return (
     await tokenRequest(
       {
-        code: `code-${tabId}`,
+        code: context === 'default' ? `code-${tabId}` : `code-${context}`,
         grant_type: 'authorization_code',
         code_verifier: String(verifier.codeVerifier),
         client_id: 'client',
@@ -158,6 +159,7 @@ beforeEach(() => {
     oidcDomains: [issuer],
     accessTokenDomains: ['https://api.example.com/'],
   };
+  trustedDomains = { default: trustedDomain };
   network = vi.fn<typeof fetch>().mockImplementation(async (input, init) => {
     const url = input instanceof Request ? input.url : String(input);
     if (url !== `${issuer}/token`) return new Response('api');
@@ -177,7 +179,9 @@ beforeEach(() => {
     }
     return new Response(
       JSON.stringify({
-        access_token: 'default-secret',
+        access_token: parameters.get('code')?.startsWith('code-tab-')
+          ? 'default-secret'
+          : `${parameters.get('code')}-secret`,
         refresh_token:
           parameters.get('code') === 'code-tab-two' ? 'second-tab-refresh' : 'refresh-0',
         expires_in: 120,
@@ -221,7 +225,7 @@ beforeEach(() => {
     setTimeout,
     clearTimeout,
     console: { log: vi.fn(), warn: vi.fn(), error: vi.fn() },
-    trustedDomains: { default: trustedDomain },
+    trustedDomains,
   });
 });
 
@@ -277,6 +281,30 @@ describe('standalone Service Worker UserInfo handling', () => {
       expect((await init()).error).toContain('Domain https://other.example.com/ is not trusted');
     },
   );
+});
+
+describe('standalone Service Worker configuration selection', () => {
+  it('does not inject the token of a configuration whose name ends with the requested one', async () => {
+    configuration = {
+      token_renew_mode: 'access_token_invalid',
+      demonstrating_proof_of_possession: false,
+    } as typeof configuration;
+    trustedDomains['other-api'] = trustedDomain;
+    trustedDomains.api = trustedDomain;
+    await login('tab-one', 'other-api');
+    const tokens = await login('tab-one', 'api');
+
+    await dispatch(
+      new Request('https://api.example.com/items', {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      }),
+    );
+
+    const request = network.mock.calls.at(-1)?.[0];
+    expect(request instanceof Request && request.headers.get('Authorization')).toBe(
+      'Bearer code-api-secret',
+    );
+  });
 });
 
 describe('standalone Service Worker resource integration', () => {

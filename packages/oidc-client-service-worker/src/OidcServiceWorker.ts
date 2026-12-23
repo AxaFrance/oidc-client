@@ -169,7 +169,9 @@ const handleFetch = (event: FetchEvent): void => {
 
         const currentDatabaseForRequestAccessToken = currentDatabasesForRequestAccessToken?.find(
           c =>
-            key.includes('#resource=')
+            // A full context name must match exactly: with a suffix match,
+            // "api#tabId=default" would also select "other-api#tabId=default".
+            key.includes('#')
               ? c.configurationName === key
               : !c.resource && c.configurationName.endsWith(key),
         );
