@@ -82,10 +82,8 @@ export const fetchWithTokens =
         : options
           ? { ...options }
           : { method: request?.method ?? 'GET' };
-    const headers =
-      resource === undefined && optionTmp.headers instanceof Headers
-        ? optionTmp.headers
-        : new Headers(optionTmp.headers ?? request?.headers);
+    // Always copy: the caller's `Headers` instance must not receive the token.
+    const headers = new Headers(optionTmp.headers ?? request?.headers);
     const oidcToken: OidcToken = {
       getTokens: () => oidc.tokens,
       configuration: {
