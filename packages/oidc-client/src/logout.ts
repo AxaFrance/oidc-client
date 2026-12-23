@@ -10,7 +10,7 @@ import {
   OidcError,
   OidcErrorCode,
 } from './oidcError.js';
-import { performRevocationRequestAsync, TOKEN_TYPE } from './requests.js';
+import { getQuerySeparator, performRevocationRequestAsync, TOKEN_TYPE } from './requests.js';
 import timer from './timer.js';
 import { StringMap } from './types.js';
 
@@ -109,11 +109,7 @@ const buildEndSessionUrl = (
   let queryString = '';
   for (const [key, value] of Object.entries(endPointExtras)) {
     if (value !== null && value !== undefined) {
-      if (queryString === '') {
-        queryString += '?';
-      } else {
-        queryString += '&';
-      }
+      queryString += queryString === '' ? getQuerySeparator(endSessionEndpoint) : '&';
       queryString += `${key}=${encodeURIComponent(value)}`;
     }
   }
