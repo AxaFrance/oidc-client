@@ -116,7 +116,10 @@ export const setTokens = (tokens, oldTokens = null, tokenRenewMode: string): Tok
     } else if (tokenRenewMode === TokenRenewMode.id_token_invalid) {
       expiresAt = idTokenExpireAt;
     } else {
-      expiresAt = idTokenExpireAt < accessTokenExpiresAt ? idTokenExpireAt : accessTokenExpiresAt;
+      // `expires_in` is optional (RFC 6749, section 5.1). Without it the access
+      // token expiration can be NaN: every comparison with NaN is false, so the
+      // ID token expiration must be the fallback branch.
+      expiresAt = accessTokenExpiresAt <= idTokenExpireAt ? accessTokenExpiresAt : idTokenExpireAt;
     }
   }
 
