@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.31.5
+
+- [badeccc2](https://github.com/AxaFrance/oidc-client/commit/badeccc21003210175bb4a67453f7204a908a6af) - [skip ci] Update to version 7.31.5 in package.json, 2026-12-24 by *github-actions[bot]*
+- [9a3f2c6f](https://github.com/AxaFrance/oidc-client/commit/9a3f2c6fc388a2e3b9a553c603bedcd81122290c) - fix(oidc): compute the DPoP key thumbprint correctly (release) (#1776), 2026-12-24 by *m815*
+
+
 ## v7.31.4
 
+- [3eaf2214](https://github.com/AxaFrance/oidc-client/commit/3eaf2214dc0bdd774b450e33fa05befacd19456a) - [skip ci] Generate changelog to version 7.31.4, 2026-12-24 by *github-actions[bot]*
 - [5f8484ca](https://github.com/AxaFrance/oidc-client/commit/5f8484caaa5cf329d681587e82a0ba3b1b686646) - [skip ci] Update to version 7.31.4 in package.json, 2026-12-24 by *github-actions[bot]*
 - [90bbb895](https://github.com/AxaFrance/oidc-client/commit/90bbb89544d39a0fc64ee7e4834680e4baa73666) - fix(oidc): do not write the token into the caller's headers (release) (#1775), 2026-12-24 by *m815*
 
@@ -360,10 +367,5 @@
 ## v7.25.16
 
 - [c79907b6](https://github.com/AxaFrance/oidc-client/commit/c79907b63af69352ed660e97d9e61265bc155131) - fix(oidc-client): renew token silent login (release) (#1598), 2025-09-04 by *Guillaume Chervet*
-
-
-## v7.25.15
-
-- [f4ce35e4](https://github.com/AxaFrance/oidc-client/commit/f4ce35e4e272de9e4f4387494877bab5939fa1a9) - fix(oidc-client): implement consistent storage caching for userInfo and well-known configuration (release) (#1592), 2025-09-02 by *Michael Sverdlov*
 
 
