@@ -109,6 +109,21 @@ describe('fetchWithTokens DPoP target', () => {
   });
 });
 
+describe('fetchWithTokens headers', () => {
+  it("does not write the access token into the caller's Headers instance", async () => {
+    const { oidc } = buildOidc();
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response());
+    const headers = new Headers({ 'X-Test': 'preserved' });
+
+    await fetchWithTokens(fetchMock, oidc)('https://api.example.com/resource', { headers });
+
+    const sentHeaders = new Headers(fetchMock.mock.calls[0][1].headers);
+    expect(sentHeaders.get('Authorization')).toBe('Bearer access-token');
+    expect(sentHeaders.get('X-Test')).toBe('preserved');
+    expect([...headers]).toEqual([['x-test', 'preserved']]);
+  });
+});
+
 describe('fetchWithTokens typed errors', () => {
   it('returns a DPoP challenge response unchanged and publishes an api_request error', async () => {
     const { events, oidc } = buildOidc();
