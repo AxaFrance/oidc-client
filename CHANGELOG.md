@@ -1,7 +1,15 @@
 # Changelog
 
+## v7.31.2
+
+- [8ed6d411](https://github.com/AxaFrance/oidc-client/commit/8ed6d41121751f659a31932050596bc9e0b838a8) - [skip ci] Update to version 7.31.2 in package.json, 2026-12-24 by *github-actions[bot]*
+- [ebfd2eb8](https://github.com/AxaFrance/oidc-client/commit/ebfd2eb8d291abc11c9d791208546fdc28a036ae) - fix(oidc): select the exact configuration for a token placeholder (release) (#1770), 2026-12-24 by *m815*
+- [2c6f62a5](https://github.com/AxaFrance/oidc-client/commit/2c6f62a59c77f3625a9bbaa112dbee096394f1f6) - ci: publish both OIDC demos to GitHub Pages (#1768) (release), 2026-12-15 by *Guillaume Chervet*
+
+
 ## v7.31.1
 
+- [231cd5a8](https://github.com/AxaFrance/oidc-client/commit/231cd5a86e0319fd455baf8f63f3ba50e6f6f8cf) - [skip ci] Generate changelog to version 7.31.1, 2026-12-15 by *github-actions[bot]*
 - [73f81099](https://github.com/AxaFrance/oidc-client/commit/73f8109948a37ca95f5abdb394738b15acc6be7e) - [skip ci] Update to version 7.31.1 in package.json, 2026-12-15 by *github-actions[bot]*
 - [938bf95a](https://github.com/AxaFrance/oidc-client/commit/938bf95aa9c40e8f666aaf2deac0e37e6451b74e) - fix(oidc): avoid retrying refresh after a cached ID token expires (#1766) (release), 2026-12-15 by *Guillaume Chervet*
 
@@ -353,10 +361,5 @@
 ## v7.25.13
 
 - [31661bc1](https://github.com/AxaFrance/oidc-client/commit/31661bc16d67866b6e8d5b978b117600b769fe28) - refcator(all): update dependencies (#1567) (release), 2025-05-05 by *Guillaume Chervet*
-
-
-## v7.25.12
-
-- [f19cca8c](https://github.com/AxaFrance/oidc-client/commit/f19cca8c4a0aa24f5646e13c80610148037e3bad) - fix(oidc-service-worker): stream already consumed (#1558) (release), 2025-04-30 by *Guillaume Chervet*
 
 
