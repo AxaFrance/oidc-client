@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.31.3
+
+- [2ba9016d](https://github.com/AxaFrance/oidc-client/commit/2ba9016d112c10111fedcb9bdac2329ec1a57210) - [skip ci] Update to version 7.31.3 in package.json, 2026-12-24 by *github-actions[bot]*
+- [7af592ef](https://github.com/AxaFrance/oidc-client/commit/7af592ef8295ccd3348d5cfe472e2fab7b4b9040) - fix(react): reset a cached useOidcUser user on logout (release) (#1771), 2026-12-24 by *m815*
+
+
 ## v7.31.2
 
+- [e9992296](https://github.com/AxaFrance/oidc-client/commit/e9992296f74e0425c9e63f36b575c4e73be8bea4) - [skip ci] Generate changelog to version 7.31.2, 2026-12-24 by *github-actions[bot]*
 - [8ed6d411](https://github.com/AxaFrance/oidc-client/commit/8ed6d41121751f659a31932050596bc9e0b838a8) - [skip ci] Update to version 7.31.2 in package.json, 2026-12-24 by *github-actions[bot]*
 - [ebfd2eb8](https://github.com/AxaFrance/oidc-client/commit/ebfd2eb8d291abc11c9d791208546fdc28a036ae) - fix(oidc): select the exact configuration for a token placeholder (release) (#1770), 2026-12-24 by *m815*
 - [2c6f62a5](https://github.com/AxaFrance/oidc-client/commit/2c6f62a59c77f3625a9bbaa112dbee096394f1f6) - ci: publish both OIDC demos to GitHub Pages (#1768) (release), 2026-12-15 by *Guillaume Chervet*
@@ -356,10 +363,5 @@
 ## v7.25.14
 
 - [f5b86ffe](https://github.com/AxaFrance/oidc-client/commit/f5b86ffe656845c26b6f7bcf88da43cf8ece173e) - fix(renewTokens): prevent infinite loop on renew token flow (#1581) (release), 2025-08-02 by *Matheus Frigo*
-
-
-## v7.25.13
-
-- [31661bc1](https://github.com/AxaFrance/oidc-client/commit/31661bc16d67866b6e8d5b978b117600b769fe28) - refcator(all): update dependencies (#1567) (release), 2025-05-05 by *Guillaume Chervet*
 
 
