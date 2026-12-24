@@ -87,4 +87,27 @@ describe('useOidcUser', () => {
 
     expect(result.current.oidcUserLoadingState).toBe(OidcUserStatus.Loaded);
   });
+
+  it.each(['logout_from_same_tab', 'logout_from_another_tab'])(
+    'should reset a user loaded from the cache on %s',
+    eventName => {
+      mockUserInfo.mockReturnValue({ sub: 'user1', name: 'Cached User' });
+
+      const { result, unmount } = renderHook(() => useOidcUser());
+
+      expect(result.current.oidcUserLoadingState).toBe(OidcUserStatus.Loaded);
+      expect(mockUserInfoAsync).not.toHaveBeenCalled();
+      expect(mockSubscribeEvents).toHaveBeenCalledOnce();
+
+      mockUserInfo.mockReturnValue(null);
+      const listener = mockSubscribeEvents.mock.calls[0][0];
+      act(() => listener(eventName));
+
+      expect(result.current.oidcUser).toBeNull();
+      expect(result.current.oidcUserLoadingState).toBe(OidcUserStatus.Unauthenticated);
+
+      unmount();
+      expect(mockRemoveEventSubscription).toHaveBeenCalledWith('subscription-id');
+    },
+  );
 });

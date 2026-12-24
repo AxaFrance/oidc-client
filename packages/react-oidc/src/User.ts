@@ -39,25 +39,26 @@ export const useOidcUser = <T extends OidcUserInfo = OidcUserInfo>(
     }
     if (oidc.tokens) {
       const isCache = oidcUserId === oidcPreviousUserIdRef.current;
-      if (isCache && oidc.userInfo<T>()) {
-        return;
-      }
-      oidcPreviousUserIdRef.current = oidcUserId;
-      // Use queueMicrotask to defer setState to avoid synchronous call in effect
-      queueMicrotask(() => {
-        if (isMounted) {
-          setOidcUser({ ...oidcUser, status: OidcUserStatus.Loading });
-        }
-      });
-      oidc
-        .userInfoAsync(!isCache, demonstrating_proof_of_possession)
-        .then(info => {
+      // Even when the cached user can be used as is, the subscription below is
+      // still needed to reset the user on logout.
+      if (!isCache || !oidc.userInfo<T>()) {
+        oidcPreviousUserIdRef.current = oidcUserId;
+        // Use queueMicrotask to defer setState to avoid synchronous call in effect
+        queueMicrotask(() => {
           if (isMounted) {
-            // @ts-ignore
-            setOidcUser({ user: info, status: OidcUserStatus.Loaded });
+            setOidcUser({ ...oidcUser, status: OidcUserStatus.Loading });
           }
-        })
-        .catch(() => setOidcUser({ ...oidcUser, status: OidcUserStatus.LoadingError }));
+        });
+        oidc
+          .userInfoAsync(!isCache, demonstrating_proof_of_possession)
+          .then(info => {
+            if (isMounted) {
+              // @ts-ignore
+              setOidcUser({ user: info, status: OidcUserStatus.Loaded });
+            }
+          })
+          .catch(() => setOidcUser({ ...oidcUser, status: OidcUserStatus.LoadingError }));
+      }
     } else {
       queueMicrotask(() => {
         if (isMounted) {
