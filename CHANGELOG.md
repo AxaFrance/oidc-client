@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.31.4
+
+- [5f8484ca](https://github.com/AxaFrance/oidc-client/commit/5f8484caaa5cf329d681587e82a0ba3b1b686646) - [skip ci] Update to version 7.31.4 in package.json, 2026-12-24 by *github-actions[bot]*
+- [90bbb895](https://github.com/AxaFrance/oidc-client/commit/90bbb89544d39a0fc64ee7e4834680e4baa73666) - fix(oidc): do not write the token into the caller's headers (release) (#1775), 2026-12-24 by *m815*
+
+
 ## v7.31.3
 
+- [472269a0](https://github.com/AxaFrance/oidc-client/commit/472269a0d6167f49b445fa2c1c71214593d79637) - [skip ci] Generate changelog to version 7.31.3, 2026-12-24 by *github-actions[bot]*
 - [2ba9016d](https://github.com/AxaFrance/oidc-client/commit/2ba9016d112c10111fedcb9bdac2329ec1a57210) - [skip ci] Update to version 7.31.3 in package.json, 2026-12-24 by *github-actions[bot]*
 - [7af592ef](https://github.com/AxaFrance/oidc-client/commit/7af592ef8295ccd3348d5cfe472e2fab7b4b9040) - fix(react): reset a cached useOidcUser user on logout (release) (#1771), 2026-12-24 by *m815*
 
@@ -358,10 +365,5 @@
 ## v7.25.15
 
 - [f4ce35e4](https://github.com/AxaFrance/oidc-client/commit/f4ce35e4e272de9e4f4387494877bab5939fa1a9) - fix(oidc-client): implement consistent storage caching for userInfo and well-known configuration (release) (#1592), 2025-09-02 by *Michael Sverdlov*
-
-
-## v7.25.14
-
-- [f5b86ffe](https://github.com/AxaFrance/oidc-client/commit/f5b86ffe656845c26b6f7bcf88da43cf8ece173e) - fix(renewTokens): prevent infinite loop on renew token flow (#1581) (release), 2025-08-02 by *Matheus Frigo*
 
 
