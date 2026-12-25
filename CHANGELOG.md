@@ -1,7 +1,14 @@
 # Changelog
 
+## v7.31.6
+
+- [27896e81](https://github.com/AxaFrance/oidc-client/commit/27896e819df61625e291838b26906ca20af957df) - [skip ci] Update to version 7.31.6 in package.json, 2026-12-25 by *github-actions[bot]*
+- [27a58d0b](https://github.com/AxaFrance/oidc-client/commit/27a58d0b1e20a396f113487b912de802bdfbbfd4) - fix(oidc): keep the query string of configured endpoints (release) (#1774), 2026-12-25 by *m815*
+
+
 ## v7.31.5
 
+- [65a22681](https://github.com/AxaFrance/oidc-client/commit/65a22681bfe585cc04d5a2ce3c5c3a123e939db2) - [skip ci] Generate changelog to version 7.31.5, 2026-12-24 by *github-actions[bot]*
 - [badeccc2](https://github.com/AxaFrance/oidc-client/commit/badeccc21003210175bb4a67453f7204a908a6af) - [skip ci] Update to version 7.31.5 in package.json, 2026-12-24 by *github-actions[bot]*
 - [9a3f2c6f](https://github.com/AxaFrance/oidc-client/commit/9a3f2c6fc388a2e3b9a553c603bedcd81122290c) - fix(oidc): compute the DPoP key thumbprint correctly (release) (#1776), 2026-12-24 by *m815*
 
@@ -362,10 +369,5 @@
 
 - [b9656c25](https://github.com/AxaFrance/oidc-client/commit/b9656c2559993efe94a121c442000969b1eaba2b) - feat(react-oidc): enforce uniqueness of redirect_uri and silent_redirect_uri (#1606) (release), 2025-09-17 by *Jean-Marc Rakotoarisoa*
 - [960a6947](https://github.com/AxaFrance/oidc-client/commit/960a69472b75e12490025ee3b46d15643c0e35a6) - fix(oidc-client): Clear userInfo in storage in clearAsync function (#1603), 2025-09-17 by *Mérill Téterel*
-
-
-## v7.25.16
-
-- [c79907b6](https://github.com/AxaFrance/oidc-client/commit/c79907b63af69352ed660e97d9e61265bc155131) - fix(oidc-client): renew token silent login (release) (#1598), 2025-09-04 by *Guillaume Chervet*
 
 
