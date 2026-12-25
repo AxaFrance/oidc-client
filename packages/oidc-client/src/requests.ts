@@ -291,6 +291,13 @@ export const performTokenRequestAsync =
     };
   };
 
+/**
+ * Endpoints may already contain a query component that must be retained, e.g.
+ * `/authorize?p=B2C_1_signin` (RFC 6749, section 3.1 for the authorization
+ * endpoint).
+ */
+export const getQuerySeparator = (url: string): '?' | '&' => (url.includes('?') ? '&' : '?');
+
 export const performAuthorizationRequestAsync =
   (storage: any, oidcLocation: ILOidcLocation) =>
   async (
@@ -315,7 +322,7 @@ export const performAuthorizationRequestAsync =
         pushedAuthorizationRequest.fetch,
       )(pushedAuthorizationRequest.endpoint, extras, pushedAuthorizationRequest.timeoutMs);
       oidcLocation.open(
-        `${url}?client_id=${encodeURIComponent(String(extras.client_id))}&request_uri=${encodeURIComponent(
+        `${url}${getQuerySeparator(url)}client_id=${encodeURIComponent(String(extras.client_id))}&request_uri=${encodeURIComponent(
           response.request_uri,
         )}`,
       );
@@ -326,7 +333,7 @@ export const performAuthorizationRequestAsync =
     if (extras) {
       for (const [key, value] of Object.entries(extras)) {
         for (const item of Array.isArray(value) ? value : [String(value)]) {
-          queryString += queryString === '' ? '?' : '&';
+          queryString += queryString === '' ? getQuerySeparator(url) : '&';
           queryString += `${key}=${encodeURIComponent(item)}`;
         }
       }
