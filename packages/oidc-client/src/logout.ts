@@ -87,7 +87,7 @@ export const clearSessionAsync = (oidc, oidcDatabase) => async () => {
   for (const [, itemOidc] of Object.entries(oidcDatabase)) {
     if (itemOidc !== oidc) {
       // @ts-ignore
-      await oidc.logoutSameTabAsync(oidc.configuration.client_id, sub);
+      await itemOidc.logoutSameTabAsync(oidc.configuration.client_id, sub);
     } else {
       oidc.publishEvent(eventNames.logout_from_same_tab, {});
     }
