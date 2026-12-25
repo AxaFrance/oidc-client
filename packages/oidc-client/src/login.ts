@@ -29,6 +29,7 @@ import {
 } from './resourceParameters';
 import { getParseQueryStringFromLocation } from './route-utils.js';
 import { Fetch, OidcConfiguration, StringMap } from './types.js';
+import { clearUserInfoCache } from './user.js';
 
 export type InitAsyncFunction = (authority: string, authorityConfiguration: any) => Promise<any>;
 
@@ -452,6 +453,9 @@ export const loginCallbackAsync =
           await session.setDemonstratingProofOfPossessionNonce(demonstratingProofOfPossessionNonce);
         }
       }
+
+      // The new session can belong to another user than the cached user info.
+      if (resource === undefined) clearUserInfoCache(oidc);
 
       if (resource === undefined)
         await oidc.startCheckSessionAsync(
