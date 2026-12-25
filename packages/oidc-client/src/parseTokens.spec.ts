@@ -4,6 +4,7 @@ import { sleepAsync } from './initWorker';
 import {
   getValidTokenAsync,
   isTokensOidcValid,
+  isTokensValid,
   parseJwt,
   parseOriginalTokens,
   setTokens,
@@ -272,5 +273,22 @@ describe('ParseTokens test Suite', () => {
       const newTokens = setTokens(tokens, oldTokens, tokenRenewMode);
       validationFunction(newTokens);
     });
+  });
+
+  // RFC 6749, section 5.1: `expires_in` is recommended, not required.
+  it('uses the ID token expiration when the response has no expires_in', () => {
+    const exp = Math.floor(Date.now() / 1000) + 900;
+    const tokens = parseOriginalTokens(
+      {
+        access_token: 'opaque-token',
+        id_token: `header.${btoa(JSON.stringify({ sub: 'user', exp }))}.signature`,
+        token_type: 'Bearer',
+      },
+      null,
+      TokenRenewMode.access_token_or_id_token_invalid,
+    );
+
+    expect(tokens.expiresAt).toBe(exp);
+    expect(isTokensValid(tokens)).toBe(true);
   });
 });

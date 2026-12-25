@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { OidcServerConfiguration } from '../../types';
+import { OidcServerConfiguration, Tokens } from '../../types';
 import { _hideTokens, extractTokenPayload, isTokensOidcValid, isTokensValid, parseJwt } from '..';
 import { OidcConfigBuilder, OidcServerConfigBuilder, TokenBuilder } from './testHelper';
 
@@ -203,5 +203,29 @@ describe('tokens', () => {
       _hideTokens(token, oidcConfiguration, 'test');
       expect(token.id_token).toBe('old_id_token');
     });
+  });
+
+  // RFC 6749, section 5.1: `expires_in` is recommended, not required.
+  it('uses the ID token expiration when the response has no expires_in', () => {
+    const exp = Math.floor(Date.now() / 1000) + 900;
+    const payload = { iss: oidcServerConfig.issuer, sub: 'user', exp };
+    const tokens = {
+      access_token: 'opaque-token',
+      id_token: `header.${btoa(JSON.stringify(payload))}.signature`,
+      token_type: 'Bearer',
+    } as unknown as Tokens;
+    const oidcConfig = new OidcConfigBuilder()
+      .withTestingDefault()
+      .withOidcConfiguration({
+        token_renew_mode: 'access_token_or_id_token_invalid',
+        demonstrating_proof_of_possession: false,
+      })
+      .withOidcServerConfiguration(oidcServerConfig)
+      .build();
+
+    const secureTokens = _hideTokens(tokens, oidcConfig, 'default');
+
+    expect(secureTokens.expiresAt).toBe(exp);
+    expect(isTokensValid(secureTokens)).toBe(true);
   });
 });
