@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,49 @@ describe('published React declarations', () => {
     expect(Object.keys(esm)).toEqual(expect.arrayContaining(names));
     expect(Object.keys(commonjs)).toEqual(expect.arrayContaining(names));
   });
+
+  it.each(['@axa-fr/oidc-client', '@axa-fr/react-oidc'])(
+    'exposes the same named exports to Node ESM and CommonJS consumers of %s',
+    packageName => {
+      const result = spawnSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '--eval',
+          `console.log(JSON.stringify(Object.keys(await import('${packageName}'))));`,
+        ],
+        { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' },
+      );
+      expect(result.stderr).toBe('');
+      const commonjs = createRequire(import.meta.url)(packageName);
+      expect(JSON.parse(result.stdout)).toEqual(expect.arrayContaining(Object.keys(commonjs)));
+    },
+    30_000,
+  );
+
+  it.each(['@axa-fr/oidc-client', '@axa-fr/react-oidc'])(
+    'gives Node ESM and CommonJS consumers of %s the same runtime',
+    packageName => {
+      const result = spawnSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '--eval',
+          `import { createRequire } from 'node:module';
+const esm = await import('${packageName}');
+const commonjs = createRequire(import.meta.url)('${packageName}');
+console.log(JSON.stringify({
+  defaultIsCommonjs: esm.default === commonjs,
+  differing: Object.keys(commonjs).filter(name => esm[name] !== commonjs[name]),
+}));`,
+        ],
+        { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' },
+      );
+      expect(result.stderr).toBe('');
+      expect(JSON.parse(result.stdout)).toEqual({ defaultIsCommonjs: true, differing: [] });
+    },
+    30_000,
+  );
 
   it.each([ModuleResolutionKind.Bundler, ModuleResolutionKind.NodeNext])(
     'type-checks pre-resource consumers with module resolution %s',
