@@ -451,6 +451,7 @@ Merge this option into your configuration and use `fetchWithTokens(fetch)` or `g
 
 - `renewTokensAsync(extras?, scope?)` requests renewal and preserves the non-throwing behavior for terminal OIDC failures.
 - `renewTokensOrThrowAsync(extras?, scope?)` returns tokens or rejects, for callers that need explicit failure handling.
+- Silent-login renewal reuses the `scope` and `extras` saved by `loginAsync`; values passed to the renewal methods take precedence and are kept for later renewals.
 - Automatic renewal reports failures through [events](#errors-and-events).
 
 ## Pushed Authorization Requests (PAR)
