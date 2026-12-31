@@ -353,6 +353,10 @@ const synchroniseTokensAsync =
         }
         const silentLoginInput = {};
 
+        // Without the login scope, the silent-login page falls back to the configured scope.
+        if (loginParams?.scope) {
+          silentLoginInput['scope'] = loginParams.scope;
+        }
         if (loginParams && loginParams.extras) {
           for (const [key, value] of Object.entries(loginParams.extras)) {
             if (value != null) {
